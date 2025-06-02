@@ -15,9 +15,9 @@
       <font>
          <Font size="24.0" />
       </font></Label>
-   <Button fx:id="lancerNouvellePartieButton" mnemonicParsing="false" onAction="#LancerPartie" prefHeight="26.0" prefWidth="179.0" text="Lancer une nouvelle Partie " />
-   <Button fx:id="chargerAnciennePartieButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="178.0" text="Charger une ancienne Partie" />
-   <Button fx:id="quitterButton" cancelButton="true" mnemonicParsing="false" prefHeight="26.0" prefWidth="89.0" text="Quitter le jeu" />
+   <Button fx:id="lancerNouvellePartieButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="179.0" text="Lancer une nouvelle Partie " onAction="#lancerNouvellePartieButtonClicked"/>
+   <Button fx:id="chargerAnciennePartieButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="178.0" text="Charger une ancienne Partie" onAction="#chargerAnciennePartieButtonClicked"/>
+   <Button fx:id="quitterButton" cancelButton="true" mnemonicParsing="false" prefHeight="26.0" prefWidth="89.0" text="Quitter le jeu" onAction="#quitterButtonClicked"/>
    <opaqueInsets>
       <Insets />
    </opaqueInsets>
