@@ -6,33 +6,33 @@
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<?import javafx.scene.layout.Pane?>
-<VBox alignment="CENTER" prefHeight="600.0" prefWidth="800.0" spacing="10.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.GameView">
+<VBox alignment="CENTER" prefHeight="401.0" prefWidth="699.0" spacing="10.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.GameView">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
     <HBox alignment="TOP_LEFT" spacing="10.0">
         <Label text="❤">
             <font>
-                <Font size="18.0"/>
+                <Font size="18.0" />
             </font>
         </Label>
-        <ProgressBar fx:id="barreVie" prefWidth="150.0" progress="1.0"/>
-        <Pane HBox.hgrow="ALWAYS"/>
-        <Button fx:id="boutonParametres" text="⚙" onAction="#handleParametres"/>
+        <ProgressBar fx:id="barreVie" prefWidth="150.0" progress="1.0" />
+        <Pane HBox.hgrow="ALWAYS" />
+        <Button fx:id="boutonParametres" onAction="#handleParametres" text="⚙" />
     </HBox>
 
     <StackPane prefHeight="450.0" prefWidth="700.0">
-        <ImageView fx:id="imageJeu" fitHeight="450.0" fitWidth="700.0" preserveRatio="false"/>
-        <ImageView fx:id="minimap" fitHeight="100.0" fitWidth="150.0" StackPane.alignment="BOTTOM_RIGHT"/>
+        <ImageView fx:id="imageJeu" fitHeight="368.0" fitWidth="659.0" preserveRatio="false" />
+        <ImageView fx:id="minimap" fitHeight="100.0" fitWidth="150.0" StackPane.alignment="BOTTOM_RIGHT" />
     </StackPane>
 
     <opaqueInsets>
-        <Insets/>
+        <Insets />
     </opaqueInsets>
 </VBox>
