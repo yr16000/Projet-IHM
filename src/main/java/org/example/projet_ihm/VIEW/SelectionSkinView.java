@@ -24,6 +24,8 @@ public class SelectionSkinView {
     public void handleChangerCorpsDroite(ActionEvent actionEvent) {
     }
 
-    public void handleCommencerPartie(ActionEvent actionEvent) {
+    public void handleCommencerPartie(ActionEvent actionEvent) throws IOException{
+        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
+        ManagerView.changerScene(actionEvent,root);
     }
 }
