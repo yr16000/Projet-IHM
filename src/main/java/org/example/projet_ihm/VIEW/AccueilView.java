@@ -14,7 +14,7 @@ public class AccueilView {
 
     @FXML
     private void lancerNouvellePartieButtonClicked(ActionEvent event) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/VIEW/SelectionCarteView.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/ChoixMap.fxml"));
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         stage.setScene(new Scene(root));
         stage.show();
