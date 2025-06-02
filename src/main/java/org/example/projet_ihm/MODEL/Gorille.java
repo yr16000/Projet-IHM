@@ -8,4 +8,20 @@ public class Gorille extends ENTITE{
         super(x,y);
         this.pv = pv;
     }
+
+    public int getPv() {
+        return pv;
+    }
+
+    public void setPv(int pv) {
+        this.pv = pv;
+    }
+
+    public SkinGorille getSkin() {
+        return skin;
+    }
+
+    public void setSkin(SkinGorille skin) {
+        this.skin = skin;
+    }
 }
