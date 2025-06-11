@@ -5,7 +5,11 @@ import java.util.List;
 
 public class Plateau {
 
-    private List<ENTITE> contenu = new ArrayList<>();;
+    private List<ENTITE> contenu ;
+
+    public Plateau(){
+        this.contenu= new ArrayList<>();
+    }
 
     public List<ENTITE> getContenu() {
         return contenu;
