@@ -24,7 +24,7 @@
           <padding>
               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
           </padding>
-      
+
                                   <Label fx:id="titreAccueil" alignment="CENTER" contentDisplay="CENTER" prefHeight="178.0" prefWidth="1322.0" text="1 Gorille VS  100 Humains" textAlignment="CENTER" textFill="WHITE">
             <font>
                <Font name="System Bold" size="96.0" />
