@@ -17,7 +17,12 @@ public class PauseView {
 
     public void handleReprendre(ActionEvent actionEvent) throws IOException {
         controller.reprendre();
-        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
+        Parent root = loader.load();
+        GameView gameView = loader.getController();
+        gameView.setPartie(controller.getPartie());
+
         ManagerView.changerScene(actionEvent,root);
     }
 
