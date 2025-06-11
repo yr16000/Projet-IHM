@@ -4,44 +4,74 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="354.0" prefWidth="598.0" spacing="20.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.SelectionSkinView">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
 
-    <Button fx:id="boutonRetour" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleRetour" prefWidth="100.0" text="← Retour" />
-
-    <Label text="Tête">
-        <font>
-            <Font size="16.0" />
-        </font>
-    </Label>
-
-    <HBox alignment="CENTER" spacing="10.0">
-        <Button fx:id="flecheTeteGauche" mnemonicParsing="false" onAction="#handleChangerTeteGauche" text="←" />
-        <ImageView fx:id="imageTete" fitHeight="60.0" fitWidth="60.0" preserveRatio="true" />
-        <Button fx:id="flecheTeteDroite" mnemonicParsing="false" onAction="#handleChangerTeteDroite" text="→" />
-    </HBox>
-
-    <Label text="Corps">
-        <font>
-            <Font size="16.0" />
-        </font>
-    </Label>
-
-    <HBox alignment="CENTER" spacing="10.0">
-        <Button fx:id="flecheCorpsGauche" mnemonicParsing="false" onAction="#handleChangerCorpsGauche" text="←" />
-        <ImageView fx:id="imageCorps" fitHeight="100.0" fitWidth="120.0" preserveRatio="true" />
-        <Button fx:id="flecheCorpsDroite" mnemonicParsing="false" onAction="#handleChangerCorpsDroite" text="→" />
-    </HBox>
-
-    <Button fx:id="commencerPartieButton" mnemonicParsing="false" onAction="#handleCommencerPartie" prefWidth="200.0" text="Commencer Partie" />
-
-    <opaqueInsets>
-        <Insets />
-    </opaqueInsets>
-</VBox>
+<AnchorPane prefHeight="879.0" prefWidth="1082.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.SelectionSkinView">
+   <children>
+   
+          <Button fx:id="boutonRetour" alignment="TOP_LEFT" layoutX="13.0" layoutY="19.0" mnemonicParsing="false" onAction="#handleRetour" prefHeight="53.0" prefWidth="156.0" style="-fx-background-color: black;" text="← Retour" textFill="WHITE">
+         <font>
+            <Font size="28.0" />
+         </font>
+      </Button>
+      <VBox alignment="CENTER" layoutX="206.0" layoutY="6.0" prefHeight="851.0" prefWidth="675.0" spacing="20.0" AnchorPane.bottomAnchor="22.0" AnchorPane.leftAnchor="206.0" AnchorPane.rightAnchor="201.0" AnchorPane.topAnchor="6.0">
+          <padding>
+              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+          </padding>
+      
+          <Label text="Tête">
+              <font>
+                  <Font size="30.0" />
+              </font>
+          </Label>
+      
+          <HBox alignment="CENTER" spacing="10.0">
+              <Button fx:id="flecheTeteGauche" mnemonicParsing="false" onAction="#handleChangerTeteGauche" style="-fx-background-color: black;" text="←" textFill="WHITE">
+               <font>
+                  <Font size="28.0" />
+               </font>
+            </Button>
+              <ImageView fx:id="imageTete" fitHeight="207.0" fitWidth="271.0" preserveRatio="true" />
+              <Button fx:id="flecheTeteDroite" mnemonicParsing="false" onAction="#handleChangerTeteDroite" style="-fx-background-color: black;" text="→" textFill="WHITE">
+               <font>
+                  <Font size="28.0" />
+               </font>
+            </Button>
+          </HBox>
+      
+          <Label text="Corps">
+              <font>
+                  <Font size="30.0" />
+              </font>
+          </Label>
+      
+          <HBox alignment="CENTER" spacing="10.0">
+              <Button fx:id="flecheCorpsGauche" mnemonicParsing="false" onAction="#handleChangerCorpsGauche" style="-fx-background-color: black;" text="←" textFill="WHITE">
+               <font>
+                  <Font size="28.0" />
+               </font>
+            </Button>
+              <ImageView fx:id="imageCorps" fitHeight="390.0" fitWidth="438.0" preserveRatio="true" />
+              <Button fx:id="flecheCorpsDroite" mnemonicParsing="false" onAction="#handleChangerCorpsDroite" style="-fx-background-color: black;" text="→" textFill="WHITE">
+               <font>
+                  <Font size="28.0" />
+               </font>
+            </Button>
+          </HBox>
+      
+                      <Button fx:id="commencerPartieButton" mnemonicParsing="false" onAction="#handleCommencerPartie" prefHeight="60.0" prefWidth="280.0" style="-fx-background-color: black;" text="Commencer Partie" textFill="WHITE">
+            <font>
+               <Font size="28.0" />
+            </font>
+         </Button>
+      
+          <opaqueInsets>
+              <Insets />
+          </opaqueInsets>
+      </VBox>
+   </children>
+</AnchorPane>
