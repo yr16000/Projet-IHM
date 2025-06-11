@@ -16,7 +16,7 @@ public class SauvegardePartieView {
     private final PauseController controller = new PauseController();
 
     public void setPartie(Partie partie) {
-        ManagerView.initialiserController(controller, partie);
+        controller.setPartie(partie);
     }
 
     public void handleConfirmer(ActionEvent actionEvent) throws IOException {

@@ -10,7 +10,6 @@ public abstract class SuperController {
         this.partie.mettreEnPause();
     }
 
-
     public Partie getPartie() {
         return partie;
     }

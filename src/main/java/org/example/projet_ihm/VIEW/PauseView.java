@@ -12,7 +12,7 @@ public class PauseView {
     private final PauseController controller = new PauseController();
 
     public void setPartie(Partie partie) {
-        ManagerView.initialiserController(controller, partie);
+        controller.setPartie(partie);
     }
 
     public void handleReprendre(ActionEvent actionEvent) throws IOException {
@@ -22,7 +22,10 @@ public class PauseView {
     }
 
     public void handleSauvegarder(ActionEvent actionEvent) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/Sauvegarde.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Sauvegarde.fxml"));
+        Parent root = loader.load();
+        SauvegardePartieView sauvegardePartieView = loader.getController();
+        sauvegardePartieView.setPartie(controller.getPartie());
         ManagerView.changerScene(actionEvent,root);
     }
 

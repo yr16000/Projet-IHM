@@ -17,8 +17,5 @@ public class ManagerView {
         stage.show();
     }
 
-    public static void initialiserController(SuperController controller, Partie partie) {
-        controller.setPartie(partie);
-    }
 
 }

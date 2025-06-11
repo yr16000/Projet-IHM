@@ -13,12 +13,15 @@ public class GameView {
     private final GameController controller = new GameController();
 
     public void setPartie(Partie partie) {
-        ManagerView.initialiserController(controller, partie);
+        controller.setPartie(partie);
     }
 
     public void handleParametres(ActionEvent actionEvent) throws IOException {
-        controller.pause();
-        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/Pause.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Pause.fxml"));
+        Parent root = loader.load();
+
+        PauseView pauseView = loader.getController();
+        pauseView.setPartie(controller.getPartie());
         ManagerView.changerScene(actionEvent,root);
     }
 }
