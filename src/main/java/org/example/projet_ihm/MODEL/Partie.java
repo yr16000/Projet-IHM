@@ -5,5 +5,46 @@ import java.sql.Time;
 public class Partie {
     private Gorille gorille;
     private Plateau plateau;
-    private Time temps;
+    private long debutPartie;
+    private long tempsEnPause;
+    private long debutPause;
+    private boolean enPause;
+
+    public Gorille getGorille() {
+        return gorille;
+    }
+
+    public Plateau getPlateau() {
+        return plateau;
+    }
+
+    public void demarrerPartie() {
+        this.debutPartie = System.currentTimeMillis();
+        this.tempsEnPause = 0;
+        this.debutPause = 0;
+        this.enPause = false;
+    }
+
+    public void mettreEnPause() {
+        if (!enPause) {
+            debutPause = System.currentTimeMillis();
+            enPause = true;
+        }
+    }
+    public void reprendre() {
+        if (enPause) {
+            long pauseActuelle = System.currentTimeMillis() - debutPause;
+            tempsEnPause += pauseActuelle;
+            debutPause = 0;
+            enPause = false;
+        }
+    }
+
+    public long getTempsEcoule() {
+        if (enPause) {
+            return debutPause - debutPartie - tempsEnPause;
+        } else {
+            return System.currentTimeMillis() - debutPartie - tempsEnPause;
+        }
+    }
 }
