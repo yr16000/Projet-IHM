@@ -19,7 +19,6 @@ public class MenuController extends SuperController {
     }
 
     public void afficherPlateau() {
-        grille.getChildren();
 
         for (ENTITE entite : plateau.getContenu()) {
             afficherEntite(entite);
