@@ -12,7 +12,8 @@ import org.example.projet_ihm.MODEL.Partie;
 public class ManagerView {
     public static void changerScene(ActionEvent event, Parent root) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setScene(new Scene(root));
+        Scene newScene = new Scene(root, stage.getWidth(), stage.getHeight());
+        stage.setScene(newScene);
         stage.show();
     }
 
