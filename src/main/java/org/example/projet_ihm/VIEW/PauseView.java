@@ -3,11 +3,20 @@ package org.example.projet_ihm.VIEW;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import org.example.projet_ihm.CONTROLLER.PauseController;
+import org.example.projet_ihm.MODEL.Partie;
 
 import java.io.IOException;
 
 public class PauseView {
+    private final PauseController controller = new PauseController();
+
+    public void setPartie(Partie partie) {
+        ManagerView.initialiserController(controller, partie);
+    }
+
     public void handleReprendre(ActionEvent actionEvent) throws IOException {
+        controller.reprendre();
         Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
         ManagerView.changerScene(actionEvent,root);
     }
