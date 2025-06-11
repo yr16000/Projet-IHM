@@ -3,10 +3,16 @@ package org.example.projet_ihm.VIEW;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import org.example.projet_ihm.CONTROLLER.GameController;
+import org.example.projet_ihm.CONTROLLER.MenuController;
+import org.example.projet_ihm.MODEL.Partie;
 
 import java.io.IOException;
 
 public class SelectionSkinView {
+
+    private final MenuController controller = new MenuController();
+
     public void handleRetour(ActionEvent actionEvent) throws IOException {
         Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/ChoixMap.fxml"));
         ManagerView.changerScene(actionEvent,root);
@@ -25,7 +31,12 @@ public class SelectionSkinView {
     }
 
     public void handleCommencerPartie(ActionEvent actionEvent) throws IOException{
-        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
+        Partie partie=new Partie();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
+        Parent root = loader.load();
+
+        GameView gameView = loader.getController();
+        gameView.setPartie(partie);
         ManagerView.changerScene(actionEvent,root);
     }
 }
