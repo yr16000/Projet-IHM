@@ -16,22 +16,22 @@
             <Image url="@../../../Images/image_pause.jpg" />
          </image>
       </ImageView>
-      <VBox alignment="CENTER" prefHeight="1057.0" prefWidth="1554.0" spacing="20.0" AnchorPane.bottomAnchor="33.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="78.0" AnchorPane.topAnchor="0.0">
+      <VBox alignment="CENTER" prefHeight="1099.0" prefWidth="1639.0" spacing="20.0" AnchorPane.bottomAnchor="-9.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="-7.0" AnchorPane.topAnchor="0.0">
           <padding>
               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
           </padding>
       
-                <Button fx:id="boutonReprendre" mnemonicParsing="false" onAction="#handleReprendre" prefHeight="62.0" prefWidth="312.0" style="-fx-background-color: black;" text="Reprendre" textFill="WHITE">
+                <Button fx:id="boutonReprendre" mnemonicParsing="false" onAction="#handleReprendre" prefHeight="75.0" prefWidth="328.0" style="-fx-background-color: black;" text="Reprendre" textFill="WHITE">
             <font>
                <Font size="24.0" />
             </font>
          </Button>
-          <Button fx:id="boutonSauvegarder" mnemonicParsing="false" onAction="#handleSauvegarder" prefHeight="58.0" prefWidth="311.0" style="-fx-background-color: black;" text="Sauvegarder Partie" textFill="WHITE">
+          <Button fx:id="boutonSauvegarder" mnemonicParsing="false" onAction="#handleSauvegarder" prefHeight="76.0" prefWidth="322.0" style="-fx-background-color: black;" text="Sauvegarder Partie" textFill="WHITE">
             <font>
                <Font size="24.0" />
             </font>
          </Button>
-          <Button fx:id="boutonQuitter" mnemonicParsing="false" onAction="#handleQuitter" prefHeight="55.0" prefWidth="178.0" style="-fx-background-color: black;" text="Quitter" textFill="WHITE">
+          <Button fx:id="boutonQuitter" mnemonicParsing="false" onAction="#handleQuitter" prefHeight="59.0" prefWidth="178.0" style="-fx-background-color: black;" text="Quitter" textFill="WHITE">
             <font>
                <Font size="24.0" />
             </font>
