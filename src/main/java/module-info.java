@@ -1,6 +1,7 @@
 module org.example.projet_ihm {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
 
     opens org.example.projet_ihm to javafx.fxml;
