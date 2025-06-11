@@ -5,34 +5,42 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="401.0" prefWidth="699.0" spacing="10.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.GameView">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.GameView">
+    <children>
+        <VBox alignment="CENTER" spacing="10.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
 
-    <HBox alignment="TOP_LEFT" spacing="10.0">
-        <Label text="❤">
-            <font>
-                <Font size="18.0" />
-            </font>
-        </Label>
-        <ProgressBar fx:id="barreVie" prefWidth="150.0" progress="1.0" />
-        <Pane HBox.hgrow="ALWAYS" />
-        <Button fx:id="boutonParametres" onAction="#handleParametres" text="⚙" />
-    </HBox>
+             <HBox alignment="CENTER_LEFT" prefHeight="10.0" prefWidth="1364.0" spacing="10.0">
+                 <Label text="❤">
+                     <font>
+                         <Font size="44.0" />
+                     </font>
+                 </Label>
+                 <ProgressBar fx:id="barreVie" prefHeight="30.0" prefWidth="150.0" progress="1.0" />
 
-    <StackPane prefHeight="450.0" prefWidth="700.0">
-        <ImageView fx:id="imageJeu" fitHeight="368.0" fitWidth="659.0" preserveRatio="false" />
-        <ImageView fx:id="minimap" fitHeight="100.0" fitWidth="150.0" StackPane.alignment="BOTTOM_RIGHT" />
-    </StackPane>
+                 <!-- Bouton engrenage poussé à droite -->
+                 <Button fx:id="boutonParametres" onAction="#handleParametres" text="⚙">
+                     <font>
+                         <Font size="33.0" />
+                     </font>
+               <HBox.margin>
+                  <Insets left="1100.0" />
+               </HBox.margin>
+                 </Button>
+             </HBox>
 
-    <opaqueInsets>
-        <Insets />
-    </opaqueInsets>
-</VBox>
+            <StackPane>
+                <ImageView fx:id="imageJeu" fitHeight="740.0" fitWidth="1516.0" preserveRatio="false" />
+                <ImageView fx:id="minimap" fitHeight="157.0" fitWidth="288.0" StackPane.alignment="BOTTOM_RIGHT" />
+            </StackPane>
+        </VBox>
+    </children>
+</AnchorPane>
