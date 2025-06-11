@@ -1,13 +1,34 @@
 package org.example.projet_ihm.VIEW;
 
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
+import org.example.projet_ihm.CONTROLLER.MenuController;
+import org.example.projet_ihm.MODEL.*;
 
 import java.io.IOException;
 
 public class ChoixMapView {
+    @FXML
+    private GridPane plateauGrille;
+    private MenuController menuController = new MenuController();
+
+    public void initialize() {
+
+        Plateau plateau = new Plateau();
+        plateau.ajouterEntite(new Humain(1,2,20));
+        plateau.ajouterEntite(new Banane(4,3,20));
+        plateau.ajouterEntite(new Piege(5,1,20));
+
+
+        menuController.setGrille(plateauGrille);
+        menuController.setPlateau(plateau);
+
+
+        menuController.afficherPlateau();
+    }
 
 
     public void handleRetour(ActionEvent actionEvent) throws IOException {

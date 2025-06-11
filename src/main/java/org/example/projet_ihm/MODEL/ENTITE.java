@@ -9,11 +9,11 @@ public abstract class ENTITE {
         this.y = y;
     }
 
-    public int getX() {
+    public int getPosx() {
         return x;
     }
 
-    public int getY() {
+    public int getPosy() {
         return y;
     }
 
