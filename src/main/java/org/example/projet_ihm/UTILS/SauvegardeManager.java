@@ -9,16 +9,16 @@ import java.io.IOException;
 public class SauvegardeManager {
 
     public static void sauvegarderPartie(Partie partie, String nomFichier) {
-        System.out.println("💾 sauvegarderPartie appelée");
+        System.out.println("sauvegarderPartie appelée");
 
         try {
             File savesFolder = new File("saves");
             if (savesFolder.mkdirs()) {
-                System.out.println("📁 Dossier 'saves' créé");
+                System.out.println("Dossier 'saves' créé");
             } else if (savesFolder.exists()) {
-                System.out.println("📁 Dossier 'saves' déjà existant");
+                System.out.println("Dossier 'saves' déjà existant");
             } else {
-                System.out.println("❌ Dossier 'saves' NON créé");
+                System.out.println("Dossier 'saves' NON créé");
             }
 
             File fichier = new File("saves/" + nomFichier + ".txt");
@@ -26,10 +26,10 @@ public class SauvegardeManager {
             writer.write("TEST");
             writer.close();
 
-            System.out.println("✅ Fichier sauvegardé dans : " + fichier.getAbsolutePath());
+            System.out.println("Fichier sauvegardé dans : " + fichier.getAbsolutePath());
 
         } catch (IOException e) {
-            System.out.println("❌ Erreur lors de la sauvegarde");
+            System.out.println("Erreur lors de la sauvegarde");
             e.printStackTrace();
         }
     }
