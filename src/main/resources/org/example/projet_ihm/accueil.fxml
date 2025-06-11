@@ -4,6 +4,7 @@
 <?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -20,27 +21,30 @@
             <Rectangle2D />
          </viewport>
       </ImageView>
-      <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefWidth="1525.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1890.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
           <padding>
               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
           </padding>
 
-                                  <Label fx:id="titreAccueil" alignment="CENTER" contentDisplay="CENTER" prefHeight="178.0" prefWidth="1322.0" text="1 Gorille VS  100 Humains" textAlignment="CENTER" textFill="WHITE">
+                                  <Label fx:id="titreAccueil" alignment="CENTER" contentDisplay="CENTER" prefHeight="148.0" prefWidth="1322.0" text="1 Gorille VS  100 Humains" textAlignment="CENTER" textFill="WHITE">
             <font>
-               <Font name="System Bold" size="96.0" />
+               <Font name="System Bold" size="110.0" />
             </font>
+            <effect>
+               <DropShadow />
+            </effect>
          </Label>
-         <Button fx:id="lancerNouvellePartieButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#lancerNouvellePartieButtonClicked" prefHeight="68.0" prefWidth="426.0" style="-fx-background-color: black;" text="Lancer une nouvelle Partie " textFill="WHITE">
+         <Button fx:id="lancerNouvellePartieButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#lancerNouvellePartieButtonClicked" prefHeight="75.0" prefWidth="426.0" style="-fx-background-color: black; -fx-background-radius: 20;" text="Lancer une nouvelle Partie " textFill="WHITE">
             <font>
-               <Font size="24.0" />
+               <Font name="System Bold" size="24.0" />
             </font></Button>
-         <Button fx:id="chargerAnciennePartieButton" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#chargerAnciennePartieButtonClicked" prefHeight="68.0" prefWidth="426.0" style="-fx-background-color: black;" text="Charger une ancienne Partie" textFill="WHITE">
+         <Button fx:id="chargerAnciennePartieButton" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#chargerAnciennePartieButtonClicked" prefHeight="75.0" prefWidth="426.0" style="-fx-background-color: black; -fx-background-radius: 20;" text="Charger une ancienne Partie" textFill="WHITE">
             <font>
-               <Font size="24.0" />
+               <Font name="System Bold" size="24.0" />
             </font></Button>
-         <Button fx:id="quitterButton" cancelButton="true" mnemonicParsing="false" onAction="#quitterButtonClicked" prefHeight="66.0" prefWidth="223.0" style="-fx-background-color: black;" text="Quitter le jeu" textFill="WHITE">
+         <Button fx:id="quitterButton" cancelButton="true" mnemonicParsing="false" onAction="#quitterButtonClicked" prefHeight="76.0" prefWidth="223.0" style="-fx-background-color: black; -fx-background-radius: 20;" text="Quitter le jeu" textFill="WHITE">
             <font>
-               <Font size="24.0" />
+               <Font name="System Bold" size="24.0" />
             </font></Button>
          <opaqueInsets>
             <Insets />
