@@ -1,12 +1,14 @@
 package org.example.projet_ihm.MODEL;
 
 public abstract class ENTITE {
-    private int x;
-    private int y;
+    protected int x;
+    protected int y;
+    protected boolean mort;
 
     public ENTITE(int x, int y){
         this.x = x;
         this.y = y;
+        mort=false;
     }
 
     public int getX() {

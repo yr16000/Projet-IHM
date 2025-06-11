@@ -2,11 +2,12 @@ package org.example.projet_ihm.MODEL;
 
 public class Gorille extends ENTITE{
     private int pv;
+    private final int atk=1;
     private SkinGorille skin;
 
-    public Gorille(int x , int y, int pv){
+    public Gorille(int x , int y){
         super(x,y);
-        this.pv = pv;
+        this.pv = 100;
     }
 
     public int getPv() {
@@ -23,5 +24,25 @@ public class Gorille extends ENTITE{
 
     public void setSkin(SkinGorille skin) {
         this.skin = skin;
+    }
+
+    public void ajouterPV(int nbPvAjoute){
+        if (pv + nbPvAjoute >= 100) {
+            pv=100;
+        } else {
+            pv+=nbPvAjoute;
+        }
+    }
+    public void retirerPV(int nbPvRetire){
+        if (pv + nbPvRetire <= 0) {
+            pv=0;
+            mort=true;
+        } else {
+            pv-=nbPvRetire;
+        }
+    }
+
+    public void attaque(Humain humain){
+        humain.retirerPV(atk);
     }
 }
