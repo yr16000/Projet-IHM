@@ -3,22 +3,36 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="292.0" prefWidth="519.0" spacing="20.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.AccueilView">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
 
-    <Label fx:id="titreAccueil" prefHeight="49.0" prefWidth="262.0" text="1 Gorille VS  100 Humains">
-      <font>
-         <Font size="24.0" />
-      </font></Label>
-   <Button fx:id="lancerNouvellePartieButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="179.0" text="Lancer une nouvelle Partie " onAction="#lancerNouvellePartieButtonClicked"/>
-   <Button fx:id="chargerAnciennePartieButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="178.0" text="Charger une ancienne Partie" onAction="#chargerAnciennePartieButtonClicked"/>
-   <Button fx:id="quitterButton" cancelButton="true" mnemonicParsing="false" prefHeight="26.0" prefWidth="89.0" text="Quitter le jeu" onAction="#quitterButtonClicked"/>
-   <opaqueInsets>
-      <Insets />
-   </opaqueInsets>
-</VBox>
+<AnchorPane prefHeight="237.0" prefWidth="428.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.AccueilView">
+   <children>
+      <ImageView fitHeight="342.0" fitWidth="428.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <image>
+            <Image url="@../../../Images/image_accueil.jpeg" />
+         </image>
+      </ImageView>
+      <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="245.0" prefWidth="428.0" spacing="20.0">
+          <padding>
+              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+          </padding>
+      
+                      <Label fx:id="titreAccueil" text="1 Gorille VS  100 Humains" textFill="#e42012">
+            <font>
+               <Font name="PT Sans Bold" size="30.0" />
+            </font>
+         </Label>
+         <Button fx:id="lancerNouvellePartieButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#lancerNouvellePartieButtonClicked" text="Lancer une nouvelle Partie " />
+         <Button fx:id="chargerAnciennePartieButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#chargerAnciennePartieButtonClicked" prefHeight="26.0" prefWidth="165.0" text="Charger une ancienne Partie" />
+         <Button fx:id="quitterButton" cancelButton="true" mnemonicParsing="false" onAction="#quitterButtonClicked" text="Quitter le jeu" />
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </VBox>
+   </children>
+</AnchorPane>
