@@ -27,7 +27,11 @@ public class SauvegardePartieView {
     }
 
     public void handleAnnuler(ActionEvent actionEvent) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Pause.fxml"));
+        Parent root = loader.load();
+
+        PauseView pauseView = loader.getController();
+        pauseView.setPartie(controller.getPartie());
         ManagerView.changerScene(actionEvent,root);
     }
 }
