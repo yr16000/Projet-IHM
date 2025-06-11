@@ -45,14 +45,14 @@ public class Gorille extends ENTITE{
     }
 
     public void attaque(Humain humain){
-        if(Math.abs(x-humain.getX())<=1 && Math.abs(y-humain.getY())<=1){
+        if(Math.abs(x-humain.getPosx())<=1 && Math.abs(y-humain.getPosy())<=1){
             humain.retirerPV(atk);
         }
     }
     public void deplacer(int x,int y,Plateau plateau){
         List<ENTITE> e=plateau.getContenu();
         for(ENTITE i:e){
-            if(i.getX()==x && i.getY()==y){
+            if(i.getPosx()==x && i.getPosy()==y){
                 if(i.getClass()== Humain.class){
                     return;
                 }

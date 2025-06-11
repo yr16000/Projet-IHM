@@ -16,7 +16,7 @@ public class Humain extends ENTITE{
         }
     }
     public void attaque(Gorille gorille){
-        if(Math.abs(x-gorille.getX())==1 || Math.abs(y-gorille.getY())==1){
+        if(Math.abs(x-gorille.getPosx())==1 || Math.abs(y-gorille.getPosy())==1){
             gorille.retirerPV(atk);
         }
     }
