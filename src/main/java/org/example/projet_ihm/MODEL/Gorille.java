@@ -1,5 +1,7 @@
 package org.example.projet_ihm.MODEL;
 
+import java.util.List;
+
 public class Gorille extends ENTITE{
     private int pv;
     private final int atk=1;
@@ -43,6 +45,28 @@ public class Gorille extends ENTITE{
     }
 
     public void attaque(Humain humain){
-        humain.retirerPV(atk);
+        if(Math.abs(x-humain.getX())<=1 && Math.abs(y-humain.getY())<=1){
+            humain.retirerPV(atk);
+        }
+    }
+    public void deplacer(int x,int y,Plateau plateau){
+        List<ENTITE> e=plateau.getContenu();
+        for(ENTITE i:e){
+            if(i.getX()==x && i.getY()==y){
+                if(i.getClass()== Humain.class){
+                    return;
+                }
+                if(i.getClass()== Banane.class){
+                    ((Banane) i).ajoutePvBanane(this);
+                    break;
+                }
+                else if (i.getClass()== Piege.class) {
+                    ((Piege) i).declenchePiege(this);
+                    break;
+                }
+            }
+        }
+        this.x=x;
+        this.y=y;
     }
 }
