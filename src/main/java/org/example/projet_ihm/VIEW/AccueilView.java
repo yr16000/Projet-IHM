@@ -20,7 +20,7 @@ public class AccueilView {
 
     @FXML
     private void chargerAnciennePartieButtonClicked(ActionEvent event) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/VIEW/ChargerPartieView.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/ChargementAnciennePartie.fxml"));
         ManagerView.changerScene(event,root);
     }
 
