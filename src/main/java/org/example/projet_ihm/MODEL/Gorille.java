@@ -46,22 +46,25 @@ public class Gorille extends ENTITE{
     }
 
     public void attaqueSimple(Humain humain){
-        if(Math.abs(x-humain.getPosx())<=1 && Math.abs(y-humain.getPosy())<=1){
+        int dx = Math.abs(x - humain.getPosx());
+        int dy = Math.abs(y - humain.getPosy());
+
+        if((dx == 1 && dy == 0) || (dx == 0 && dy == 1)){
             humain.retirerPV(atk);
         }
     }
 
     public void attaque(Plateau plateau){
         List<ENTITE> e=plateau.getContenu();
+        Humain entite = null;
         for(ENTITE i:e){
             if(i.getClass()== Humain.class){
-                this.attaqueSimple(((Humain)i));
-                if(i.mort){
-                    e.remove(i);
-                }
-                return;
+                entite=((Humain)i);
+                this.attaqueSimple(entite);
+                break;
             }
         }
+        plateau.retirerEntite(entite);
     }
 
     public void deplacer(int x,int y,Plateau plateau){
@@ -76,10 +79,12 @@ public class Gorille extends ENTITE{
                 }
                 if(i.getClass()== Banane.class){
                     ((Banane) i).ajoutePvBanane(this);
+                    plateau.retirerEntite((Banane) i);
                     break;
                 }
                 else if (i.getClass()== Piege.class) {
                     ((Piege) i).declenchePiege(this);
+                    plateau.retirerEntite((Piege) i);
                     break;
                 }
             }

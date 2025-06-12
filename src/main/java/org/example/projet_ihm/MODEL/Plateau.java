@@ -28,6 +28,8 @@ public class Plateau {
     public void ajouterEntite(ENTITE e) {
         contenu.add(e);
     }
-
+    public void retirerEntite(ENTITE e){
+        contenu.remove(e);
+    }
 
 }
