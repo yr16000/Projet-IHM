@@ -156,4 +156,11 @@ public class GameController extends SuperController {
             partie.mettreEnPause();
         }
     }
+
+    public void setGrille(GridPane plateauGrille) {
+        gridPlateau=plateauGrille;
+    }
+    public void start() {
+        boucleJeu.play();
+    }
 }

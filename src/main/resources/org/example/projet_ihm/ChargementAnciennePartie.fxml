@@ -14,6 +14,9 @@
             <font>
                 <Font size="25.0" />
             </font></Button>
+        <VBox fx:id="vboxSauvegardes" alignment="CENTER" layoutX="375.0" layoutY="200.0"
+              prefHeight="400.0" prefWidth="1182.0" spacing="20.0"
+              AnchorPane.leftAnchor="375.0" AnchorPane.rightAnchor="363.0" AnchorPane.topAnchor="200.0" />
 
 
         <VBox alignment="CENTER" layoutX="375.0" layoutY="101.0" prefHeight="520.0" prefWidth="1182.0" spacing="40.0" AnchorPane.leftAnchor="375.0" AnchorPane.rightAnchor="363.0" AnchorPane.topAnchor="101.0">
@@ -24,11 +27,11 @@
                 </font>
             </Label>
 
-            <Button fx:id="boutonCharger" onAction="#handleCharger" prefHeight="70.0" prefWidth="400.0" style="-fx-background-color: black; -fx-background-radius: 15; -fx-text-fill: white;" text="Choisir un fichier de sauvegarde">
-                <font>
-                    <Font size="22.0" />
-                </font>
-            </Button>
+<!--            <Button fx:id="boutonCharger" onAction="#handleCharger" prefHeight="70.0" prefWidth="400.0" style="-fx-background-color: black; -fx-background-radius: 15; -fx-text-fill: white;" text="Choisir un fichier de sauvegarde">-->
+<!--                <font>-->
+<!--                    <Font size="22.0" />-->
+<!--                </font>-->
+<!--            </Button>-->
 
             <Label fx:id="labelFichierSelectionne" style="-fx-text-fill: gray;" text="Aucun fichier sélectionné">
                 <font>
