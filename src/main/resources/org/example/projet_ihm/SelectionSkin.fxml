@@ -9,8 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane prefHeight="879.0" prefWidth="1082.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.SelectionSkinView">
+<AnchorPane prefHeight="879.0" prefWidth="1278.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.SelectionSkinView">
    <children>
    
           <Button fx:id="boutonRetour" alignment="TOP_LEFT" layoutX="13.0" layoutY="19.0" mnemonicParsing="false" onAction="#handleRetour" prefHeight="53.0" prefWidth="156.0" style="-fx-background-color: black;" text="← Retour" textFill="WHITE">
@@ -18,7 +17,7 @@
             <Font size="28.0" />
          </font>
       </Button>
-      <VBox alignment="CENTER" layoutX="206.0" layoutY="6.0" prefHeight="851.0" prefWidth="675.0" spacing="20.0" AnchorPane.bottomAnchor="22.0" AnchorPane.leftAnchor="206.0" AnchorPane.rightAnchor="201.0" AnchorPane.topAnchor="6.0">
+      <VBox alignment="CENTER" layoutX="479.0" layoutY="-3.0" prefHeight="880.0" prefWidth="803.0" spacing="20.0" AnchorPane.bottomAnchor="2.0" AnchorPane.leftAnchor="479.0" AnchorPane.rightAnchor="-4.0" AnchorPane.topAnchor="-3.0">
           <padding>
               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
           </padding>
@@ -55,7 +54,7 @@
                   <Font size="28.0" />
                </font>
             </Button>
-              <ImageView fx:id="imageCorps" fitHeight="390.0" fitWidth="438.0" preserveRatio="true" />
+              <ImageView fx:id="imageCorps" fitHeight="356.0" fitWidth="380.0" preserveRatio="true" />
               <Button fx:id="flecheCorpsDroite" mnemonicParsing="false" onAction="#handleChangerCorpsDroite" style="-fx-background-color: black;" text="→" textFill="WHITE">
                <font>
                   <Font size="28.0" />
@@ -73,5 +72,6 @@
               <Insets />
           </opaqueInsets>
       </VBox>
+      <ImageView fx:id="resultatSkin" fitHeight="642.0" fitWidth="450.0" layoutX="23.0" layoutY="152.0" pickOnBounds="true" preserveRatio="true" />
    </children>
 </AnchorPane>
