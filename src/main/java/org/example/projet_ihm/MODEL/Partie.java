@@ -1,16 +1,20 @@
 package org.example.projet_ihm.MODEL;
 
-import java.sql.Time;
+import java.io.Serializable;
 import java.util.List;
 
-public class Partie {
+public class Partie implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private Gorille gorille;
     private Plateau plateau;
+
     private long debutPartie;
     private long tempsEnPause;
     private long debutPause;
     private boolean enPause;
 
+    // Setters
     public void setGorille(Gorille gorille) {
         this.gorille = gorille;
     }
@@ -19,6 +23,7 @@ public class Partie {
         this.plateau = plateau;
     }
 
+    // Getters
     public Gorille getGorille() {
         return gorille;
     }
@@ -27,6 +32,7 @@ public class Partie {
         return plateau;
     }
 
+    // Lancer la partie
     public void demarrerPartie() {
         this.debutPartie = System.currentTimeMillis();
         this.tempsEnPause = 0;
@@ -34,12 +40,15 @@ public class Partie {
         this.enPause = false;
     }
 
+    // Mettre en pause la partie
     public void mettreEnPause() {
         if (!enPause) {
             debutPause = System.currentTimeMillis();
             enPause = true;
         }
     }
+
+    // Reprendre la partie
     public void reprendre() {
         if (enPause) {
             long pauseActuelle = System.currentTimeMillis() - debutPause;
@@ -49,6 +58,7 @@ public class Partie {
         }
     }
 
+    // Temps écoulé depuis le début
     public long getTempsEcoule() {
         if (enPause) {
             return debutPause - debutPartie - tempsEnPause;
@@ -57,16 +67,19 @@ public class Partie {
         }
     }
 
-    public boolean verifierVictoire(){
-        List<ENTITE> e=plateau.getContenu();
-        for(ENTITE i:e){
-            if(i.getClass()== Humain.class){
+    // Vérifie si tous les humains sont éliminés
+    public boolean verifierVictoire() {
+        List<ENTITE> e = plateau.getContenu();
+        for (ENTITE i : e) {
+            if (i instanceof Humain) {
                 return false;
             }
         }
         return true;
     }
-    public boolean verifierDefaite(){
-        return gorille.mort;
+
+    // Vérifie si le gorille est mort
+    public boolean verifierDefaite() {
+        return gorille != null && gorille.mort;
     }
 }

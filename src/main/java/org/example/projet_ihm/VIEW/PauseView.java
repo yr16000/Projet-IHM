@@ -3,6 +3,8 @@ package org.example.projet_ihm.VIEW;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import org.example.projet_ihm.CONTROLLER.PauseController;
 import org.example.projet_ihm.MODEL.Partie;
 
@@ -22,7 +24,13 @@ public class PauseView {
         Parent root = loader.load();
         GameView gameView = loader.getController();
         gameView.setPartie(controller.getPartie());
-        ManagerView.changerScene(actionEvent,root);
+        Scene scene = new Scene(root);
+        gameView.initialiserClavier(scene);
+
+        Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
+        stage.setScene(scene);
+        scene.getRoot().requestFocus();
+        stage.show();
     }
 
     public void handleSauvegarder(ActionEvent actionEvent) throws IOException {
