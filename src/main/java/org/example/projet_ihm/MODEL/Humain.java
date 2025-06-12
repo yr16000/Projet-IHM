@@ -8,7 +8,7 @@ public class Humain extends ENTITE{
         super(x,y);
     }
     public void retirerPV(int nbPvRetire){
-        if (pv + nbPvRetire <= 0) {
+        if (pv - nbPvRetire <= 0) {
             pv=0;
             mort=true;
         } else {
