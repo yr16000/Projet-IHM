@@ -12,6 +12,23 @@ import org.example.projet_ihm.MODEL.*;
 import java.io.IOException;
 
 public class CreationMapView {
+    @FXML private ImageView imageHumain;
+    @FXML private ImageView imageBanane;
+    @FXML private ImageView imagePiege;
+    @FXML private GridPane plateauGrille;
+
+
+
+    public void initialize() {
+        remplirPalette();
+
+    }
+
+    private void remplirPalette() {
+        imageHumain.setImage(new Image(getClass().getResourceAsStream("/images/1humain.png")));
+        imageBanane.setImage(new Image(getClass().getResourceAsStream("/images/banane.png")));
+        imagePiege.setImage(new Image(getClass().getResourceAsStream("/images/piege.png")));
+    }
 
 
 
