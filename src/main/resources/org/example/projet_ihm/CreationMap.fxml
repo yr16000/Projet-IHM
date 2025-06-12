@@ -30,7 +30,7 @@
                     <ImageView fx:id="imagePiege" fitHeight="101.0" fitWidth="108.0" pickOnBounds="true" preserveRatio="true" />
                 </children>
             </VBox>
-         <GridPane gridLinesVisible="true" prefHeight="610.0" prefWidth="1121.0" style="-fx-background-color: #6DD100;">
+         <GridPane fx:id="plateauGrille" gridLinesVisible="true" prefHeight="610.0" prefWidth="1121.0" style="-fx-background-color: #6DD100;">
            <columnConstraints>
                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
