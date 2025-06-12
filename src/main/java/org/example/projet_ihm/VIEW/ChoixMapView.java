@@ -19,7 +19,7 @@ public class ChoixMapView {
 
         Plateau plateau = new Plateau();
         plateau.ajouterEntite(new Humain(1,2,20));
-        plateau.ajouterEntite(new Banane(4,3,20));
+        plateau.ajouterEntite(new Banane(4,3));
         plateau.ajouterEntite(new Piege(5,1));
 
 

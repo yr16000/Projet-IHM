@@ -29,5 +29,6 @@ public class Plateau {
         contenu.add(e);
     }
 
+    public boolean verifierVictoire()
 
 }
