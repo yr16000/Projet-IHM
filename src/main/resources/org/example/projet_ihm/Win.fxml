@@ -6,28 +6,28 @@
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.WinView">
 
-    <children>
+<Pane prefHeight="856.0" prefWidth="1435.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.WinView">
+   <children>
 
-        <ImageView fitHeight="1080.0" fitWidth="1920.0" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                          <ImageView fitHeight="862.0" fitWidth="1448.0" layoutX="-7.0">
             <image>
                 <Image url="@../../../Images/image_victoire.jpeg" />
             </image>
         </ImageView>
 
-
-        <VBox alignment="CENTER" layoutX="-41.0" layoutY="22.0" spacing="20.0" AnchorPane.bottomAnchor="-22.0" AnchorPane.leftAnchor="-41.0" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="22.0">
+                  
+                          <VBox alignment="CENTER" layoutY="22.0" prefHeight="829.0" prefWidth="1433.0" spacing="20.0">
             <padding>
                 <Insets bottom="50.0" left="30.0" right="30.0" top="50.0" />
             </padding>
 
-
-            <Label fx:id="labelTitre" text="Félicitations" textFill="WHITE">
+                  
+                              <Label fx:id="labelTitre" text="Félicitations" textFill="WHITE">
                 <font>
                     <Font name="Arial Black" size="90.0" />
                 </font>
@@ -36,24 +36,24 @@
                 </effect>
             </Label>
 
-
-            <Label fx:id="labelTemps" text="Tu as gagné en X secondes" textFill="WHITE">
+                  
+                              <Label fx:id="labelTemps" text="Tu as gagné en X secondes" textFill="WHITE">
                 <font>
                     <Font name="System Bold" size="36.0" />
                 </font>
             </Label>
 
-            <Button fx:id="rejouerButton" onAction="#handleRejouer" prefHeight="60.0" prefWidth="280.0" style="-fx-background-color: black; -fx-background-radius: 15; -fx-text-fill: white;" text="Rejouer">
+                              <Button fx:id="rejouerButton" onAction="#handleRejouer" prefHeight="60.0" prefWidth="280.0" style="-fx-background-color: black; -fx-background-radius: 15; -fx-text-fill: white;" text="Rejouer">
                 <font>
                     <Font size="24.0" />
                 </font>
             </Button>
 
-            <Button fx:id="retourButton" onAction="#handleRetourAccueil" prefHeight="60.0" prefWidth="280.0" style="-fx-background-color: black; -fx-background-radius: 15; -fx-text-fill: white;" text="Retour à l’accueil">
+                              <Button fx:id="retourButton" onAction="#handleRetourAccueil" prefHeight="60.0" prefWidth="280.0" style="-fx-background-color: black; -fx-background-radius: 15; -fx-text-fill: white;" text="Retour à l’accueil">
                 <font>
                     <Font size="24.0" />
                 </font>
             </Button>
         </VBox>
-    </children>
-</AnchorPane>
+   </children>
+</Pane>
