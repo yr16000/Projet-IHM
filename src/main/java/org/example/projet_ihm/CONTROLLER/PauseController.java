@@ -28,7 +28,7 @@ public class PauseController extends SuperController {
      */
     public void sauvegarder(String nomFichier) {
         if (partie != null && nomFichier != null && !nomFichier.isEmpty()) {
-            SauvegardeManager.sauvegarderPartie(partie, nomFichier);
+            SauvegardeManager.sauvegarderPartie(partie,"saves/"+ nomFichier);
         }
     }
 
