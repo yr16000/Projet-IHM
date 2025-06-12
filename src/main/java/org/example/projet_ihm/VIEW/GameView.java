@@ -21,8 +21,8 @@ public class GameView {
     private GridPane plateauGrille;
 
     public void setPartie(Partie partie) {
-        controller.setPartie(partie);
         controller.setGridPlateau(plateauGrille);
+        controller.setPartie(partie);
         controller.setGameView(this);
         controller.setCallbackMaj(() -> controller.actualiserPlateau());
         controller.lancerBoucleJeu();
@@ -50,10 +50,6 @@ public class GameView {
 
         barreVie.setStyle("-fx-accent: " + couleur + ";");
     }
-
-
-
-
 
 
 
