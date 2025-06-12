@@ -50,6 +50,9 @@ public class Gorille extends ENTITE{
         }
     }
     public void deplacer(int x,int y,Plateau plateau){
+        if(x>plateau.getMaxX() || x<0 || y>plateau.getMaxY() || y<0){
+            return;
+        }
         List<ENTITE> e=plateau.getContenu();
         for(ENTITE i:e){
             if(i.getPosx()==x && i.getPosy()==y){
