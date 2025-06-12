@@ -1,7 +1,10 @@
 package org.example.projet_ihm.CONTROLLER;
 
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import org.example.projet_ihm.MODEL.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -9,6 +12,9 @@ import javafx.scene.Scene;
 import javafx.util.Duration;
 import javafx.scene.control.Label;
 import javafx.scene.image.*;
+import org.example.projet_ihm.VIEW.GameView;
+
+import java.io.IOException;
 
 import static org.example.projet_ihm.MODEL.Humain.attaqueHumains;
 
@@ -16,6 +22,13 @@ public class GameController extends SuperController {
     private Timeline boucleJeu;
     private Runnable callbackMaj;
     private GridPane gridPlateau;
+
+    private GameView gameView;
+
+    public void setGameView(GameView gameView) {
+        this.gameView = gameView;
+    }
+
 
     public void setCallbackMaj(Runnable callbackMaj) {
         this.callbackMaj = callbackMaj;
@@ -59,8 +72,8 @@ public class GameController extends SuperController {
 
                 ImageView img = new ImageView(new Image(getClass().getResourceAsStream("/images/1humain.png")));
                 img.setUserData("humain");
-                img.setFitWidth(30);
-                img.setFitHeight(30);
+                img.setFitWidth(50);
+                img.setFitHeight(50);
 
                 double spacing = 18;
                 double offsetX = -1.5 * spacing;
@@ -78,8 +91,8 @@ public class GameController extends SuperController {
                 if (i + 1 > 1) {
                     Label label = new Label("x" + (i + 1));
                     label.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: black; -fx-background-radius: 5px; -fx-padding: 2px 4px;");
-                    label.setTranslateX(25);
-                    label.setTranslateY(-25);
+                    label.setTranslateX(35);
+                    label.setTranslateY(-35);
                     cellule.getChildren().add(label);
                 }
 
@@ -96,8 +109,8 @@ public class GameController extends SuperController {
                 if (imagePath != null) {
                     try {
                         ImageView img = new ImageView(new Image(getClass().getResourceAsStream(imagePath)));
-                        img.setFitWidth(60);
-                        img.setFitHeight(60);
+                        img.setFitWidth(90);
+                        img.setFitHeight(90);
                         cellule.getChildren().add(img);
                     } catch (Exception ex) {
                         System.out.println("Image non trouvée : " + imagePath);
@@ -137,19 +150,52 @@ public class GameController extends SuperController {
     public void lancerBoucleJeu() {
         boucleJeu = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
             if (partie == null || partie.getGorille() == null) return;
-            if (partie.verifierVictoire()) {
-                System.out.println("Victoire !");
-                boucleJeu.stop();
-            } else if (partie.verifierDefaite()) {
-                System.out.println("Défaite !");
-                boucleJeu.stop();
+
+            try {
+                if (partie.verifierVictoire()) {
+                    boucleJeu.stop();
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Win.fxml"));
+                    Parent root = loader.load();
+
+                    // Optionnel : transmettre le temps ou données à WinView
+                    // WinView controller = loader.getController();
+                    // controller.setTemps(partie.getTemps());
+
+                    Stage stage = (Stage) gridPlateau.getScene().getWindow();
+                    stage.setScene(new Scene(root));
+                    stage.show();
+                    return;
+                }
+
+                if (partie.verifierDefaite()) {
+                    boucleJeu.stop();
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/GameOver.fxml"));
+                    Parent root = loader.load();
+
+                    // Optionnel : transmettre le score à GameOverView
+                    // GameOverView controller = loader.getController();
+                    // controller.setScore(partie.getNbHumainsTues());
+
+                    Stage stage = (Stage) gridPlateau.getScene().getWindow();
+                    stage.setScene(new Scene(root));
+                    stage.show();
+                    return;
+                }
+            } catch (IOException ex) {
+                ex.printStackTrace();
             }
+
             attaqueHumains(partie.getPlateau(), partie.getGorille());
+
+            if (gameView != null && partie != null && partie.getGorille() != null) {
+                gameView.mettreAJourBarreVie(partie.getGorille().getPv());
+            }
             if (callbackMaj != null) callbackMaj.run();
         }));
         boucleJeu.setCycleCount(Timeline.INDEFINITE);
         boucleJeu.play();
     }
+
 
     public void pause() {
         if (partie != null) {
