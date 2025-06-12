@@ -44,21 +44,19 @@ public class Gorille extends ENTITE{
         }
     }
 
-//    public void attaqueSimple(Humain humain){
-//        if(Math.abs(x-humain.getPosx())<=1 && Math.abs(y-humain.getPosy())<=1){
-//            humain.retirerPV(atk);
-//        }
-//    }
+    public void attaqueSimple(Humain humain){
+        if(Math.abs(x-humain.getPosx())<=1 && Math.abs(y-humain.getPosy())<=1){
+            humain.retirerPV(atk);
+        }
+    }
 
     public void attaque(Plateau plateau){
         List<ENTITE> e=plateau.getContenu();
         for(ENTITE i:e){
             if(i.getClass()== Humain.class){
-                if(Math.abs(x-i.getPosx())<=1 && Math.abs(y-i.getPosy())<=1){
-                    ((Humain)i).retirerPV(atk);
-                    if(i.mort){
-                        e.remove(i);
-                    }
+                this.attaqueSimple(((Humain)i));
+                if(i.mort){
+                    e.remove(i);
                 }
                 return;
             }

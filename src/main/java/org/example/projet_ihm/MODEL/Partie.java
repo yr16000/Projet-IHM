@@ -1,6 +1,7 @@
 package org.example.projet_ihm.MODEL;
 
 import java.sql.Time;
+import java.util.List;
 
 public class Partie {
     private Gorille gorille;
@@ -46,5 +47,18 @@ public class Partie {
         } else {
             return System.currentTimeMillis() - debutPartie - tempsEnPause;
         }
+    }
+
+    public boolean verifierVictoire(){
+        List<ENTITE> e=plateau.getContenu();
+        for(ENTITE i:e){
+            if(i.getClass()== Humain.class){
+                return false;
+            }
+        }
+        return true;
+    }
+    public boolean verifierDefaite(){
+        return gorille.mort;
     }
 }

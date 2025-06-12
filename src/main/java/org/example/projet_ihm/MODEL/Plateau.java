@@ -29,13 +29,5 @@ public class Plateau {
         contenu.add(e);
     }
 
-    public boolean verifierVictoire(){
-        for(ENTITE i:contenu){
-            if(i.getClass()== Humain.class){
-                return false;
-            }
-        }
-        return true;
-    }
 
 }
