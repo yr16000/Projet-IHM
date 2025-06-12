@@ -7,10 +7,15 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import org.example.projet_ihm.MODEL.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 
 public class MenuController extends SuperController {
     private GridPane grille;
     private Plateau plateau;
+    private final int NB_COLONNES = 12;
+    private final int NB_LIGNES = 8;
 
     public void setGrille(GridPane grille) {
         this.grille = grille;
@@ -20,8 +25,11 @@ public class MenuController extends SuperController {
         this.plateau = plateau;
     }
 
-    public void afficherPlateau() {
+    public Plateau getPlateau() {
+        return plateau;
+    }
 
+    public void afficherPlateau() {
         for (ENTITE entite : plateau.getContenu()) {
             afficherEntite(entite);
         }
@@ -100,4 +108,70 @@ public class MenuController extends SuperController {
         }
         return null;
     }
+
+    public void genererPlateauAleatoire() {
+        Plateau plateau = new Plateau();
+        this.plateau = plateau;
+
+        Gorille gorille = new Gorille(5, 3);
+        plateau.ajouterEntite(gorille);
+
+        //Liste des positions déjà utilisées
+        Set<String> positionsUtilisées = new HashSet<>();
+        positionsUtilisées.add("5,3");
+
+        //Positions interdites autour du gorille
+        Set<String> zonesInterdites = new HashSet<>();
+        zonesInterdites.add("5,3");
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                int x = 5 + dx;
+                int y = 3 + dy;
+                if (x >= 0 && x < NB_COLONNES && y >= 0 && y < NB_LIGNES) {
+                    zonesInterdites.add(x + "," + y);
+                }
+            }
+        }
+
+        // Ajoute 100 humains (en dehors des zones interdites)
+        int humainsAjoutés = 0;
+        while (humainsAjoutés < 100) {
+            int x = (int) (Math.random() * NB_COLONNES);
+            int y = (int) (Math.random() * NB_LIGNES);
+            String pos = x + "," + y;
+
+            if (!zonesInterdites.contains(pos)) {
+                plateau.ajouterEntite(new Humain(x, y));
+                positionsUtilisées.add(pos);
+                humainsAjoutés++;
+            }
+        }
+
+        //3 à 5 bananes
+        int nbBananes = 3 + (int)(Math.random() * 3);
+        for (int i = 0; i < nbBananes; i++) {
+            ajouterEntiteAleatoire(new Banane(0, 0), plateau, positionsUtilisées);
+        }
+
+        //2 à 4 pièges
+        int nbPieges = 2 + (int)(Math.random() * 3);
+        for (int i = 0; i < nbPieges; i++) {
+            ajouterEntiteAleatoire(new Piege(0, 0), plateau, positionsUtilisées);
+        }
+    }
+
+    private void ajouterEntiteAleatoire(ENTITE entite, Plateau plateau, Set<String> positionsUtilisées) {
+        int x, y;
+        String pos;
+        do {
+            x = (int) (Math.random() * NB_COLONNES);
+            y = (int) (Math.random() * NB_LIGNES);
+            pos = x + "," + y;
+        } while (positionsUtilisées.contains(pos));
+
+        entite.setPosition(x, y);
+        plateau.ajouterEntite(entite);
+        positionsUtilisées.add(pos);
+    }
+
 }

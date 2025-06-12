@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import org.example.projet_ihm.CONTROLLER.MenuController;
@@ -47,8 +48,14 @@ public class ChoixMapView {
         menuController.afficherPlateau();
     }
 
+    public void setPartie(Partie partie) {
+        menuController.setPartie(partie);
+        menuController.setPlateau(partie.getPlateau());
+    }
+
 
     private void genererGrille() {
+        plateauGrille.getChildren().clear();
         for (int row = 0; row < NB_LIGNES; row++) {
             for (int col = 0; col < NB_COLONNES; col++) {
                 StackPane cellule = new StackPane();
@@ -67,15 +74,16 @@ public class ChoixMapView {
     }
 
     public void handleGenererMap(ActionEvent actionEvent) {
+        genererGrille();
+        menuController.genererPlateauAleatoire();
+        menuController.setGrille(plateauGrille);
+        menuController.afficherPlateau();
+
     }
 
     public void handleCreerMap(ActionEvent actionEvent) throws IOException{
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/CreationMap.fxml"));
-            ManagerView.changerScene(actionEvent, root);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/CreationMap.fxml"));
+        ManagerView.changerScene(actionEvent, root);
     }
 
     public void handleFlecheGauche(ActionEvent actionEvent) {
@@ -85,7 +93,15 @@ public class ChoixMapView {
     }
 
     public void handleContinuer(ActionEvent actionEvent) throws IOException{
-        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/SelectionSkin.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/SelectionSkin.fxml"));
+        Parent root = loader.load();
+
+        Partie partie=new Partie();
+        partie.setPlateau(menuController.getPlateau());
+        menuController.setPartie(partie);
+
+        SelectionSkinView selectionSkinView = loader.getController();
+        selectionSkinView.setPartie(partie);
         ManagerView.changerScene(actionEvent,root);
     }
 }

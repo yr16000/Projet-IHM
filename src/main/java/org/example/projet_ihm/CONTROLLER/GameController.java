@@ -31,7 +31,7 @@ public class GameController extends SuperController {
 
     public void actualiserPlateau() {
         if (gridPlateau == null || partie == null){
-            System.out.println("🔁 Plateau pas affiché");
+            System.out.println("Plateau pas affiché");
             return;
         }
 

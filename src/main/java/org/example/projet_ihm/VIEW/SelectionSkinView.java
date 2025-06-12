@@ -18,8 +18,18 @@ public class SelectionSkinView {
 
     private final MenuController controller = new MenuController();
 
+    public void setPartie(Partie partie) {
+        controller.setPartie(partie);
+    }
+
     public void handleRetour(ActionEvent actionEvent) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/ChoixMap.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/ChoixMap.fxml"));
+        Parent root = loader.load();
+
+        ChoixMapView choixMapView = loader.getController();
+        choixMapView.setPartie(controller.getPartie());
+        controller.setPlateau(controller.getPlateau());
+
         ManagerView.changerScene(actionEvent,root);
     }
 
@@ -36,20 +46,15 @@ public class SelectionSkinView {
     }
 
     public void handleCommencerPartie(ActionEvent actionEvent) throws IOException{
-        Partie partie=new Partie();
-        Plateau plateau=new Plateau();
-        Gorille gorille=new Gorille(3,3);
-        Humain humain=new Humain(0,0);
-        plateau.ajouterEntite(gorille);
-        plateau.ajouterEntite(humain);
-        partie.setGorille(gorille);
-        partie.setPlateau(plateau);
+        Gorille gorille=new Gorille(5,3);
+        controller.getPlateau().ajouterEntite(gorille);
+        controller.getPartie().setGorille(gorille);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
         Parent root = loader.load();
 
         GameView gameView = loader.getController();
-        gameView.setPartie(partie);
-        partie.demarrerPartie();
+        gameView.setPartie(controller.getPartie());
+        controller.getPartie().demarrerPartie();
 
         Scene scene = new Scene(root);
         gameView.initialiserClavier(scene);

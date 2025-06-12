@@ -22,7 +22,6 @@ public class PauseView {
         Parent root = loader.load();
         GameView gameView = loader.getController();
         gameView.setPartie(controller.getPartie());
-
         ManagerView.changerScene(actionEvent,root);
     }
 
