@@ -26,7 +26,7 @@ public class WinView {
         long minutes = secondes / 60;
         secondes %= 60;
 
-        String texte = String.format("Tu as gagné en %02d:%02d", minutes, secondes)+" secondes";
+        String texte = String.format("Tu as gagné en %02d:%02d", minutes, secondes)+" minutes";
         labelTemps.setText(texte);
     }
 
