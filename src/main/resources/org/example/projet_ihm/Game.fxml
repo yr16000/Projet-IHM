@@ -27,7 +27,7 @@
                          <Font size="44.0" />
                      </font>
                  </Label>
-                 <ProgressBar fx:id="barreVie" prefHeight="30.0" prefWidth="150.0" progress="1.0" />
+                 <ProgressBar fx:id="barreVie" prefHeight="30.0" prefWidth="150.0" progress="1.0" style="-fx-accent: green;"/>
 
 
                  <Button fx:id="boutonParametres" onAction="#handleParametres" prefHeight="62.0" prefWidth="86.0" text="⚙">
