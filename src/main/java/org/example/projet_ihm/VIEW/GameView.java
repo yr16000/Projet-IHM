@@ -3,6 +3,7 @@ package org.example.projet_ihm.VIEW;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import org.example.projet_ihm.CONTROLLER.GameController;
 import org.example.projet_ihm.CONTROLLER.PauseController;
 import org.example.projet_ihm.MODEL.Partie;
@@ -14,6 +15,11 @@ public class GameView {
 
     public void setPartie(Partie partie) {
         controller.setPartie(partie);
+        controller.lancerBoucleJeu();
+    }
+
+    public void initialiserClavier(Scene scene) {
+        controller.initialiserClavier(scene);
     }
 
     public void handleParametres(ActionEvent actionEvent) throws IOException {

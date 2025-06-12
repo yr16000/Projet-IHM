@@ -3,6 +3,8 @@ package org.example.projet_ihm.VIEW;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import org.example.projet_ihm.CONTROLLER.GameController;
 import org.example.projet_ihm.CONTROLLER.MenuController;
 import org.example.projet_ihm.MODEL.Partie;
@@ -37,6 +39,13 @@ public class SelectionSkinView {
 
         GameView gameView = loader.getController();
         gameView.setPartie(partie);
-        ManagerView.changerScene(actionEvent,root);
+        partie.demarrerPartie();
+
+        Scene scene = new Scene(root);
+        gameView.initialiserClavier(scene);
+
+        Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
+        stage.setScene(scene);
+        stage.show();
     }
 }
