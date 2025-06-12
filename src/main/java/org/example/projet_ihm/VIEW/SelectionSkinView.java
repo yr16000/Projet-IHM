@@ -1,9 +1,11 @@
 package org.example.projet_ihm.VIEW;
 
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.*;
 import javafx.stage.Stage;
 import org.example.projet_ihm.CONTROLLER.GameController;
 import org.example.projet_ihm.CONTROLLER.MenuController;
@@ -17,6 +19,18 @@ import java.io.IOException;
 public class SelectionSkinView {
 
     private final MenuController controller = new MenuController();
+
+    @FXML public ImageView resultatSkin;
+    @FXML public ImageView imageCorps;
+    @FXML public ImageView imageTete;
+
+    private int indexTete = 0;
+    private int indexCorps = 0;
+
+    public void initialize() {
+        mettreAJourImages();
+    }
+
 
     public void setPartie(Partie partie) {
         controller.setPartie(partie);
@@ -33,16 +47,43 @@ public class SelectionSkinView {
         ManagerView.changerScene(actionEvent,root);
     }
 
-    public void handleChangerTeteGauche(ActionEvent actionEvent) {
+    @FXML
+    private void handleChangerTeteGauche() {
+        indexTete = (indexTete - 1 + 3) % 3;
+        mettreAJourImages();
     }
 
-    public void handleChangerTeteDroite(ActionEvent actionEvent) {
+    @FXML
+    private void handleChangerTeteDroite() {
+        indexTete = (indexTete + 1) % 3;
+        mettreAJourImages();
     }
 
-    public void handleChangerCorpsGauche(ActionEvent actionEvent) {
+    @FXML
+    private void handleChangerCorpsGauche() {
+        indexCorps = (indexCorps - 1 + 2) % 2;
+        mettreAJourImages();
     }
 
-    public void handleChangerCorpsDroite(ActionEvent actionEvent) {
+    @FXML
+    private void handleChangerCorpsDroite() {
+        indexCorps = (indexCorps + 1) % 2;
+        mettreAJourImages();
+    }
+
+    private void mettreAJourImages() {
+        int teteFichier = indexTete + 1;
+        int corpsFichier = indexCorps + 1;
+
+        String cheminTete = "/images/gorille_tete" + teteFichier + ".png";
+        String cheminCorps = "/images/gorille_corps" + corpsFichier + ".png";
+
+        int numeroSkin = indexTete + indexCorps * 3 + 1;
+        String cheminSkin = "/images/gorille_skin" + numeroSkin + ".png";
+
+        imageTete.setImage(new Image(getClass().getResourceAsStream(cheminTete)));
+        imageCorps.setImage(new Image(getClass().getResourceAsStream(cheminCorps)));
+        resultatSkin.setImage(new Image(getClass().getResourceAsStream(cheminSkin)));
     }
 
     public void handleCommencerPartie(ActionEvent actionEvent) throws IOException{
