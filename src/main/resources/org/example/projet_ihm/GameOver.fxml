@@ -18,7 +18,7 @@
                    AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
                    AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <image>
-                <Image url="@../../../Images/image_defaite.jpeg" />
+                <Image url="@../../../Images/image_defaite.jpg" />
             </image>
         </ImageView>
 
