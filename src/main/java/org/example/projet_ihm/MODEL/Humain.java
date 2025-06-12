@@ -4,7 +4,7 @@ public class Humain extends ENTITE{
     private int pv=1;
     private final int atk=1;
 
-    public Humain(int x, int y, int pv){
+    public Humain(int x, int y){
         super(x,y);
     }
     public void retirerPV(int nbPvRetire){
