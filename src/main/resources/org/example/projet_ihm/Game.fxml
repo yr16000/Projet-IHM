@@ -29,7 +29,7 @@
                  </Label>
                  <ProgressBar fx:id="barreVie" prefHeight="30.0" prefWidth="150.0" progress="1.0" />
 
-                       <!-- Bouton engrenage poussé à droite -->
+
                  <Button fx:id="boutonParametres" onAction="#handleParametres" prefHeight="62.0" prefWidth="86.0" text="⚙">
                      <font>
                          <Font size="33.0" />

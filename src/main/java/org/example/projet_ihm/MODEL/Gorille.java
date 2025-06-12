@@ -46,6 +46,8 @@ public class Gorille extends ENTITE{
         }
     }
 
+
+
     public void attaqueSimple(Humain humain){
         int dx = Math.abs(x - humain.getPosx());
         int dy = Math.abs(y - humain.getPosy());

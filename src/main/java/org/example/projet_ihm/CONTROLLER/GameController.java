@@ -12,6 +12,7 @@ import javafx.scene.Scene;
 import javafx.util.Duration;
 import javafx.scene.control.Label;
 import javafx.scene.image.*;
+import org.example.projet_ihm.VIEW.GameView;
 
 import java.io.IOException;
 
@@ -21,6 +22,13 @@ public class GameController extends SuperController {
     private Timeline boucleJeu;
     private Runnable callbackMaj;
     private GridPane gridPlateau;
+
+    private GameView gameView;
+
+    public void setGameView(GameView gameView) {
+        this.gameView = gameView;
+    }
+
 
     public void setCallbackMaj(Runnable callbackMaj) {
         this.callbackMaj = callbackMaj;
@@ -179,6 +187,9 @@ public class GameController extends SuperController {
 
             attaqueHumains(partie.getPlateau(), partie.getGorille());
 
+            if (gameView != null && partie != null && partie.getGorille() != null) {
+                gameView.mettreAJourBarreVie(partie.getGorille().getPv());
+            }
             if (callbackMaj != null) callbackMaj.run();
         }));
         boucleJeu.setCycleCount(Timeline.INDEFINITE);
