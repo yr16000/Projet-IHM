@@ -28,7 +28,7 @@
                 </children>
             </VBox>
 
-            <GridPane fx:id="plateauGrille" gridLinesVisible="true" prefHeight="603.0" prefWidth="1059.0" style="-fx-background-color: #c4f4af;">
+            <GridPane fx:id="plateauGrille" gridLinesVisible="true" prefHeight="603.0" prefWidth="1059.0" style="-fx-background-color: ##6DD100;">
                 <columnConstraints>
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
