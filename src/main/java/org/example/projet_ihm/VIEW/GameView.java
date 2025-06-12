@@ -20,6 +20,8 @@ public class GameView {
     @FXML
     private GridPane plateauGrille;
 
+
+
     public void setPartie(Partie partie) {
         controller.setPartie(partie);
         controller.setGridPlateau(plateauGrille);
