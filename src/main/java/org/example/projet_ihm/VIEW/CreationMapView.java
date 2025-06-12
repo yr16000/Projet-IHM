@@ -108,6 +108,18 @@ public class CreationMapView {
         ManagerView.changerScene(actionEvent,root);
     }
 
-    public void handleSauvegarder(ActionEvent actionEvent) {
+
+
+    public void handleContinuer(ActionEvent actionEvent) throws IOException{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/SelectionSkin.fxml"));
+        Parent root = loader.load();
+
+        Partie partie=new Partie();
+        partie.setPlateau(menuController.getPlateau());
+        menuController.setPartie(partie);
+
+        SelectionSkinView selectionSkinView = loader.getController();
+        selectionSkinView.setPartie(partie);
+        ManagerView.changerScene(actionEvent,root);
     }
 }

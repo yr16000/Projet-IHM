@@ -59,7 +59,7 @@
 
         </HBox>
 
-        <Button fx:id="boutonSauvegarder" layoutX="1152.0" layoutY="731.0" onAction="#handleSauvegarder" prefHeight="53.0" prefWidth="218.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 20px;" text="Sauvegarder">
+        <Button fx:id="boutonContinuer" layoutX="1152.0" layoutY="731.0" onAction="#handleContinuer" prefHeight="53.0" prefWidth="218.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 20px;" text="Continuer">
          <font>
             <Font size="25.0" />
          </font></Button>
