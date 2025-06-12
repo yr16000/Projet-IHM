@@ -1,11 +1,12 @@
 package org.example.projet_ihm.MODEL;
 
+import javax.swing.text.html.ImageView;
 import java.util.List;
 
 public class Gorille extends ENTITE{
     private int pv;
     private final int atk=1;
-    private SkinGorille skin;
+    private String skin;
 
     public Gorille(int x , int y){
         super(x,y);
@@ -20,11 +21,7 @@ public class Gorille extends ENTITE{
         this.pv = pv;
     }
 
-    public SkinGorille getSkin() {
-        return skin;
-    }
-
-    public void setSkin(SkinGorille skin) {
+    public void setSkin(String skin) {
         this.skin = skin;
     }
 

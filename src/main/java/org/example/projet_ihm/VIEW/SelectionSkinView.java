@@ -87,7 +87,12 @@ public class SelectionSkinView {
     }
 
     public void handleCommencerPartie(ActionEvent actionEvent) throws IOException{
+        int numeroSkin = indexTete + indexCorps * 3 + 1;
+        String skinString = "/images/gorille_skin" + numeroSkin + ".png";
+
         Gorille gorille=new Gorille(5,3);
+        gorille.setSkin(skinString);
+
         controller.getPlateau().ajouterEntite(gorille);
         controller.getPartie().setGorille(gorille);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
