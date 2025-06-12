@@ -11,32 +11,35 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.CreationMapView">
+<AnchorPane prefHeight="806.0" prefWidth="1408.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projet_ihm.VIEW.CreationMapView">
 
     <children>
 
-        <Button fx:id="boutonRetour" layoutX="20.0" layoutY="19.0" onAction="#handleRetour" prefHeight="36.0" prefWidth="103.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 18px;" text="← Retour" />
+        <Button fx:id="boutonRetour" layoutX="20.0" layoutY="19.0" onAction="#handleRetour" prefHeight="36.0" prefWidth="103.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 18px;" text="← Retour">
+         <font>
+            <Font size="25.0" />
+         </font></Button>
 
-        <HBox layoutX="27.0" layoutY="77.0" prefHeight="603.0" prefWidth="1143.0" spacing="30.0">
+        <HBox layoutX="27.0" layoutY="77.0" prefHeight="608.0" prefWidth="1343.0" spacing="30.0">
 
             <VBox fx:id="paletteVBox" alignment="TOP_CENTER" prefHeight="603.0" prefWidth="190.0" spacing="20.0">
                 <children>
                     <Label style="-fx-font-size: 20px; -fx-underline: true;" text="Palette" />
-                    <ImageView fx:id="imageHumain" fitHeight="110.0" fitWidth="125.0" pickOnBounds="true" preserveRatio="true" />
-                    <ImageView fx:id="imageBanane" fitHeight="122.0" fitWidth="129.0" pickOnBounds="true" preserveRatio="true" />
-                    <ImageView fx:id="imagePiege" fitHeight="127.0" fitWidth="126.0" pickOnBounds="true" preserveRatio="true" />
+                    <ImageView fx:id="imageHumain" fitHeight="166.0" fitWidth="188.0" pickOnBounds="true" preserveRatio="true" />
+                    <ImageView fx:id="imageBanane" fitHeight="171.0" fitWidth="192.0" pickOnBounds="true" preserveRatio="true" />
+                    <ImageView fx:id="imagePiege" fitHeight="185.0" fitWidth="195.0" pickOnBounds="true" preserveRatio="true" />
                 </children>
             </VBox>
 
-            <GridPane fx:id="plateauGrille" gridLinesVisible="true" prefHeight="603.0" prefWidth="1059.0" style="-fx-background-color: ##6DD100;">
+            <GridPane fx:id="plateauGrille" gridLinesVisible="true" prefHeight="608.0" prefWidth="1113.0" style="-fx-background-color: #6DD100;">
                 <columnConstraints>
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="94.80462646484375" minWidth="10.0" prefWidth="80.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="100.2183837890625" minWidth="10.0" prefWidth="94.5" />
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -56,9 +59,9 @@
             </GridPane>
         </HBox>
 
-        <Button fx:id="boutonSauvegarder" layoutX="930.0" layoutY="700.0" onAction="#handleSauvegarder" prefHeight="53.0" prefWidth="218.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 20px;" text="Sauvegarder">
+        <Button fx:id="boutonSauvegarder" layoutX="1152.0" layoutY="731.0" onAction="#handleSauvegarder" prefHeight="53.0" prefWidth="218.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 20px;" text="Sauvegarder">
          <font>
-            <Font size="28.0" />
+            <Font size="25.0" />
          </font></Button>
 
     </children>
