@@ -1,16 +1,52 @@
 package org.example.projet_ihm.CONTROLLER;
 
-import org.example.projet_ihm.MODEL.Humain;
-import org.example.projet_ihm.MODEL.Partie;
+import javafx.fxml.FXML;
+import javafx.scene.layout.GridPane;
+import org.example.projet_ihm.MODEL.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.Scene;
 import javafx.util.Duration;
+import javafx.scene.control.Label;
 
 import static org.example.projet_ihm.MODEL.Humain.attaqueHumains;
 
 public class GameController extends SuperController {
     private Timeline boucleJeu;
+    private Runnable callbackMaj;
+    @FXML
+    private GridPane gridPlateau;
+
+    public void setCallbackMaj(Runnable callbackMaj) {
+        this.callbackMaj = callbackMaj;
+    }
+    public void setGridPlateau(GridPane gridPlateau) {
+        this.gridPlateau = gridPlateau;
+    }
+
+    public void actualiserPlateau() {
+        if (gridPlateau == null || partie == null){
+            System.out.println("🔁 Plateau pas affiché");
+            return;
+        }
+
+        gridPlateau.getChildren();
+
+        for (ENTITE e : partie.getPlateau().getContenu()) {
+            if (e.getMort()) continue;
+
+            Label label = new Label();
+
+            if (e instanceof Gorille) label.setText("🦍");
+            else if (e instanceof Humain) label.setText("🧍");
+            else if (e instanceof Banane) label.setText("🍌");
+            else if (e instanceof Piege) label.setText("💣");
+
+            gridPlateau.add(label, e.getPosx(), e.getPosy());
+        }
+        System.out.println("🔁 Plateau affiché");
+    }
+
     public void initialiserClavier(Scene scene) {
         scene.setOnKeyPressed(event -> {
             switch (event.getCode()) {
@@ -20,6 +56,7 @@ public class GameController extends SuperController {
                 case RIGHT -> partie.getGorille().deplacer(partie.getGorille().getPosx() + 1, partie.getGorille().getPosy(), partie.getPlateau());
                 case SPACE -> partie.getGorille().attaque(partie.getPlateau());
             }
+            if (callbackMaj != null) callbackMaj.run();
         });
     }
 

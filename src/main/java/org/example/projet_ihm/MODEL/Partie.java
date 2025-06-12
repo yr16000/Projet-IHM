@@ -11,6 +11,14 @@ public class Partie {
     private long debutPause;
     private boolean enPause;
 
+    public void setGorille(Gorille gorille) {
+        this.gorille = gorille;
+    }
+
+    public void setPlateau(Plateau plateau) {
+        this.plateau = plateau;
+    }
+
     public Gorille getGorille() {
         return gorille;
     }
