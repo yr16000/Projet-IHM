@@ -24,6 +24,8 @@ public class GameView {
         return plateauInitial;
     }
 
+
+
     public void setPartie(Partie partie) {
         controller.setPartie(partie);
         controller.setGridPlateau(plateauGrille);
