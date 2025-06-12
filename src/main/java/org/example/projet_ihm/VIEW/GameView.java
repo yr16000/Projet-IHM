@@ -40,9 +40,9 @@ public class GameView {
         barreVie.setStyle("");
 
         String couleur;
-        if (pv > 50) {
+        if (pv > 60) {
             couleur = "green";
-        } else if (pv > 20) {
+        } else if (pv > 30) {
             couleur = "orange";
         } else {
             couleur = "red";
