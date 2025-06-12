@@ -21,14 +21,18 @@ public class GameView {
     private GridPane plateauGrille;
 
     public void setPartie(Partie partie) {
-        controller.setGridPlateau(plateauGrille);
         controller.setPartie(partie);
+        controller.setGridPlateau(plateauGrille);
         controller.setGameView(this);
+
         controller.setCallbackMaj(() -> controller.actualiserPlateau());
         controller.lancerBoucleJeu();
         controller.initialiserGrille();
         controller.actualiserPlateau();
+
+        mettreAJourBarreVie(partie.getGorille().getPv());
     }
+
 
     public void initialiserClavier(Scene scene) {
         controller.initialiserClavier(scene);
@@ -50,7 +54,6 @@ public class GameView {
 
         barreVie.setStyle("-fx-accent: " + couleur + ";");
     }
-
 
 
     public void handleParametres(ActionEvent actionEvent) throws IOException {
