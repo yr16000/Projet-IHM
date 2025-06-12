@@ -8,6 +8,8 @@ import javafx.animation.Timeline;
 import javafx.scene.Scene;
 import javafx.util.Duration;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 import static org.example.projet_ihm.MODEL.Humain.attaqueHumains;
 
@@ -16,6 +18,9 @@ public class GameController extends SuperController {
     private Runnable callbackMaj;
     @FXML
     private GridPane gridPlateau;
+    @FXML private ImageView imageHumain;
+    @FXML private ImageView imageBanane;
+    @FXML private ImageView imagePiege;
 
     public void setCallbackMaj(Runnable callbackMaj) {
         this.callbackMaj = callbackMaj;
@@ -30,19 +35,27 @@ public class GameController extends SuperController {
             return;
         }
 
-        gridPlateau.getChildren();
+        gridPlateau.getChildren().clear();
 
         for (ENTITE e : partie.getPlateau().getContenu()) {
-            if (e.getMort()) continue;
 
-            Label label = new Label();
+            ImageView imageView = new ImageView();
+            imageView.setFitWidth(60);
+            imageView.setFitHeight(60);
+            String imagePath = "/images/";
+            if (e instanceof Gorille) imagePath += "";
+            else if (e instanceof Humain) imagePath += "1humain.png";
+            else if (e instanceof Banane) imagePath += "banane.png";
+            else if (e instanceof Piege) imagePath += "piege.png";
 
-            if (e instanceof Gorille) label.setText("🦍");
-            else if (e instanceof Humain) label.setText("🧍");
-            else if (e instanceof Banane) label.setText("🍌");
-            else if (e instanceof Piege) label.setText("💣");
+            try {
+                Image image = new Image(getClass().getResourceAsStream(imagePath));
+                imageView.setImage(image);
+            } catch (Exception ex) {
+                System.out.println("Image non trouvée : " + imagePath);
+            }
 
-            gridPlateau.add(label, e.getPosx(), e.getPosy());
+            gridPlateau.add(imageView, e.getPosx(), e.getPosy());
         }
         System.out.println("🔁 Plateau affiché");
     }
