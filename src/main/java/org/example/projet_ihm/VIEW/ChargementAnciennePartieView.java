@@ -69,6 +69,9 @@ public class ChargementAnciennePartieView {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/SelectionSkin.fxml"));
         Parent root = loader.load();
         Partie partie = SauvegardeManager.charger(fichier.getPath());
+        partie.getPlateau().retirerEntite(partie.getGorille());
+        partie.setGorille(null);
+
 
 //        // Charger la vue FXML du jeu
 //        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
