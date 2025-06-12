@@ -12,6 +12,7 @@ import javafx.scene.Scene;
 import javafx.util.Duration;
 import javafx.scene.control.Label;
 import javafx.scene.image.*;
+import org.example.projet_ihm.VIEW.GameOverView;
 import org.example.projet_ihm.VIEW.GameView;
 import org.example.projet_ihm.VIEW.WinView;
 
@@ -159,9 +160,9 @@ public class GameController extends SuperController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Win.fxml"));
                     Parent root = loader.load();
 
-                    // Optionnel : transmettre le temps ou données à WinView
                     WinView controller = loader.getController();
                     controller.setTempsEcoule(partie.getTempsEcoule());
+                    controller.setPlateauInitial(clonerPlateau(gameView.getPlateauInitial()));
 
                     Stage stage = (Stage) gridPlateau.getScene().getWindow();
                     stage.setScene(new Scene(root));
@@ -174,9 +175,9 @@ public class GameController extends SuperController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/GameOver.fxml"));
                     Parent root = loader.load();
 
-                    // Optionnel : transmettre le score à GameOverView
-                    org.example.projet_ihm.VIEW.GameOverView controller = loader.getController();
+                    GameOverView controller = loader.getController();
                     controller.setNombreHumainsTues(partie.getPlateau());
+                    controller.setPlateauInitial(clonerPlateau(gameView.getPlateauInitial()));
 
                     Stage stage = (Stage) gridPlateau.getScene().getWindow();
                     stage.setScene(new Scene(root));
@@ -211,4 +212,22 @@ public class GameController extends SuperController {
     public void start() {
         boucleJeu.play();
     }
+    private Plateau clonerPlateau(Plateau original) {
+        Plateau clone = new Plateau();
+        for (ENTITE e : original.getContenu()) {
+            if (e instanceof Humain h) {
+                clone.ajouterEntite(new Humain(h.getPosx(), h.getPosy()));
+            } else if (e instanceof Banane b) {
+                clone.ajouterEntite(new Banane(b.getPosx(), b.getPosy()));
+            } else if (e instanceof Piege p) {
+                clone.ajouterEntite(new Piege(p.getPosx(), p.getPosy()));
+            } else if (e instanceof Gorille g) {
+                Gorille gorille = new Gorille(g.getPosx(), g.getPosy());
+                gorille.setSkin(g.getSkin());
+                clone.ajouterEntite(gorille);
+            }
+        }
+        return clone;
+    }
+
 }

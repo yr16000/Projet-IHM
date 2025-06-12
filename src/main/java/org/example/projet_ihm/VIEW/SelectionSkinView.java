@@ -38,13 +38,7 @@ public class SelectionSkinView {
     }
 
     public void handleRetour(ActionEvent actionEvent) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/ChoixMap.fxml"));
-        Parent root = loader.load();
-
-        ChoixMapView choixMapView = loader.getController();
-        choixMapView.setPartie(controller.getPartie());
-        controller.setPlateau(controller.getPlateau());
-
+        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/ChoixMap.fxml"));
         ManagerView.changerScene(actionEvent,root);
     }
 
