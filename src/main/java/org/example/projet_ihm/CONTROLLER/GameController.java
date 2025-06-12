@@ -1,6 +1,5 @@
 package org.example.projet_ihm.CONTROLLER;
 
-import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import org.example.projet_ihm.MODEL.*;
@@ -16,17 +15,26 @@ import static org.example.projet_ihm.MODEL.Humain.attaqueHumains;
 public class GameController extends SuperController {
     private Timeline boucleJeu;
     private Runnable callbackMaj;
-    @FXML
     private GridPane gridPlateau;
-    @FXML private ImageView imageHumain;
-    @FXML private ImageView imageBanane;
-    @FXML private ImageView imagePiege;
 
     public void setCallbackMaj(Runnable callbackMaj) {
         this.callbackMaj = callbackMaj;
     }
+
     public void setGridPlateau(GridPane gridPlateau) {
         this.gridPlateau = gridPlateau;
+    }
+
+    public void initialiserGrille() {
+        gridPlateau.getChildren().clear();
+        for (int y = 0; y < 8; y++) {
+            for (int x = 0; x < 12; x++) {
+                StackPane cellule = new StackPane();
+                cellule.setPrefSize(70, 70);
+                cellule.setStyle("-fx-border-color: black;");
+                gridPlateau.add(cellule, x, y);
+            }
+        }
     }
 
     public void actualiserPlateau() {
@@ -35,15 +43,9 @@ public class GameController extends SuperController {
             return;
         }
 
-        // Nettoyer la grille
-        gridPlateau.getChildren();
-
-        // Créer une grille de StackPane
-        for (int y = 0; y < 8; y++) {
-            for (int x = 0; x < 12; x++) {
-                StackPane cellule = new StackPane();
-                cellule.setPrefSize(70, 70); // taille identique à celle de création
-                gridPlateau.add(cellule, x, y);
+        for (javafx.scene.Node node : gridPlateau.getChildren()) {
+            if (node instanceof StackPane cellule) {
+                cellule.getChildren().removeIf(n -> n instanceof ImageView || n instanceof Label);
             }
         }
 
@@ -52,9 +54,7 @@ public class GameController extends SuperController {
             if (cellule == null) continue;
 
             if (e instanceof Humain) {
-                long nbHumains = cellule.getChildren().stream()
-                        .filter(n -> "humain".equals(n.getUserData()))
-                        .count();
+                long nbHumains = cellule.getChildren().stream().filter(n -> "humain".equals(n.getUserData())).count();
                 if (nbHumains >= 10) continue;
 
                 ImageView img = new ImageView(new Image(getClass().getResourceAsStream("/images/1humain.png")));
@@ -117,10 +117,9 @@ public class GameController extends SuperController {
                 }
             }
         }
+        System.out.println("Cellule introuvable pour x=" + x + " y=" + y);
         return null;
     }
-
-
 
     public void initialiserClavier(Scene scene) {
         scene.setOnKeyPressed(event -> {
@@ -129,9 +128,7 @@ public class GameController extends SuperController {
                 case DOWN -> partie.getGorille().deplacer(partie.getGorille().getPosx(), partie.getGorille().getPosy() + 1, partie.getPlateau());
                 case LEFT -> partie.getGorille().deplacer(partie.getGorille().getPosx() - 1, partie.getGorille().getPosy(), partie.getPlateau());
                 case RIGHT -> partie.getGorille().deplacer(partie.getGorille().getPosx() + 1, partie.getGorille().getPosy(), partie.getPlateau());
-                case SPACE -> {
-                    partie.getGorille().attaque(partie.getPlateau());if (callbackMaj != null) callbackMaj.run();
-                }
+                case SPACE -> partie.getGorille().attaque(partie.getPlateau());
             }
             if (callbackMaj != null) callbackMaj.run();
         });
@@ -143,13 +140,11 @@ public class GameController extends SuperController {
             if (partie.verifierVictoire()) {
                 System.out.println("Victoire !");
                 boucleJeu.stop();
-                //passage screen victoire
             } else if (partie.verifierDefaite()) {
                 System.out.println("Défaite !");
                 boucleJeu.stop();
-                //passage screen defaite
             }
-            Humain.attaqueHumains(partie.getPlateau(), partie.getGorille());
+            attaqueHumains(partie.getPlateau(), partie.getGorille());
             if (callbackMaj != null) callbackMaj.run();
         }));
         boucleJeu.setCycleCount(Timeline.INDEFINITE);
@@ -161,5 +156,4 @@ public class GameController extends SuperController {
             partie.mettreEnPause();
         }
     }
-
 }

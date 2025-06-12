@@ -22,6 +22,7 @@ public class GameView {
         controller.setGridPlateau(plateauGrille);
         controller.setCallbackMaj(() -> controller.actualiserPlateau());
         controller.lancerBoucleJeu();
+        controller.initialiserGrille();
         controller.actualiserPlateau();
     }
 
