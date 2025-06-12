@@ -13,6 +13,7 @@ import javafx.util.Duration;
 import javafx.scene.control.Label;
 import javafx.scene.image.*;
 import org.example.projet_ihm.VIEW.GameView;
+import org.example.projet_ihm.VIEW.WinView;
 
 import java.io.IOException;
 
@@ -55,7 +56,8 @@ public class GameController extends SuperController {
             System.out.println("Plateau pas affiché");
             return;
         }
-
+        System.out.println("Actualisation plateau - Gorille position: "
+                + partie.getGorille().getPosx() + ", " + partie.getGorille().getPosy());
         for (javafx.scene.Node node : gridPlateau.getChildren()) {
             if (node instanceof StackPane cellule) {
                 cellule.getChildren().removeIf(n -> n instanceof ImageView || n instanceof Label);
@@ -158,8 +160,8 @@ public class GameController extends SuperController {
                     Parent root = loader.load();
 
                     // Optionnel : transmettre le temps ou données à WinView
-                    // WinView controller = loader.getController();
-                    // controller.setTemps(partie.getTemps());
+                    WinView controller = loader.getController();
+                    controller.setTempsEcoule(partie.getTempsEcoule());
 
                     Stage stage = (Stage) gridPlateau.getScene().getWindow();
                     stage.setScene(new Scene(root));
@@ -173,8 +175,8 @@ public class GameController extends SuperController {
                     Parent root = loader.load();
 
                     // Optionnel : transmettre le score à GameOverView
-                    // GameOverView controller = loader.getController();
-                    // controller.setScore(partie.getNbHumainsTues());
+                    org.example.projet_ihm.VIEW.GameOverView controller = loader.getController();
+                    controller.setNombreHumainsTues(partie.getPlateau());
 
                     Stage stage = (Stage) gridPlateau.getScene().getWindow();
                     stage.setScene(new Scene(root));

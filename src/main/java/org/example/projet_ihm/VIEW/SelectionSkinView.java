@@ -91,11 +91,16 @@ public class SelectionSkinView {
         int numeroSkin = indexTete + indexCorps * 3 + 1;
         String skinString = "/images/gorille_skin" + numeroSkin + ".png";
 
+        if (!(controller.getPartie().getGorille() == null)) {
+            controller.getPlateau().retirerEntite(controller.getPartie().getGorille());
+            controller.getPartie().setGorille(null);
+        }
+
         Gorille gorille=new Gorille(5,3);
         gorille.setSkin(skinString);
-
         controller.getPlateau().ajouterEntite(gorille);
         controller.getPartie().setGorille(gorille);
+
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
         Parent root = loader.load();
 
