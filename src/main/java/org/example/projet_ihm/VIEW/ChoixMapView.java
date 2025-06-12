@@ -99,6 +99,12 @@ public class ChoixMapView {
         Partie partie=new Partie();
         partie.setPlateau(menuController.getPlateau());
         menuController.setPartie(partie);
+        for (ENTITE e : menuController.getPlateau().getContenu()) {
+            if (e instanceof Gorille) {
+                partie.setGorille((Gorille) e);
+                break;
+            }
+        }
 
         SelectionSkinView selectionSkinView = loader.getController();
         selectionSkinView.setPartie(partie);

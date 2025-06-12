@@ -46,9 +46,6 @@ public class SelectionSkinView {
     }
 
     public void handleCommencerPartie(ActionEvent actionEvent) throws IOException{
-        Gorille gorille=new Gorille(5,3);
-        controller.getPlateau().ajouterEntite(gorille);
-        controller.getPartie().setGorille(gorille);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
         Parent root = loader.load();
 

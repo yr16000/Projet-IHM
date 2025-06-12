@@ -85,6 +85,7 @@ public class GameController extends SuperController {
                 //passage screen defaite
             }
             Humain.attaqueHumains(partie.getPlateau(), partie.getGorille());
+            if (callbackMaj != null) callbackMaj.run();
         }));
         boucleJeu.setCycleCount(Timeline.INDEFINITE);
         boucleJeu.play();
