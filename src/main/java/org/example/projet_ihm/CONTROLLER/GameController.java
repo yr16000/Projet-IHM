@@ -35,7 +35,7 @@ public class GameController extends SuperController {
             return;
         }
 
-        gridPlateau.getChildren().clear();
+        gridPlateau.getChildren().removeIf(node -> node instanceof ImageView);
 
         for (ENTITE e : partie.getPlateau().getContenu()) {
 
@@ -43,7 +43,7 @@ public class GameController extends SuperController {
             imageView.setFitWidth(60);
             imageView.setFitHeight(60);
             String imagePath = "/images/";
-            if (e instanceof Gorille) imagePath += "";
+            if (e instanceof Gorille) imagePath += "gorille1.png";
             else if (e instanceof Humain) imagePath += "1humain.png";
             else if (e instanceof Banane) imagePath += "banane.png";
             else if (e instanceof Piege) imagePath += "piege.png";
@@ -57,7 +57,6 @@ public class GameController extends SuperController {
 
             gridPlateau.add(imageView, e.getPosx(), e.getPosy());
         }
-        System.out.println("🔁 Plateau affiché");
     }
 
     public void initialiserClavier(Scene scene) {
