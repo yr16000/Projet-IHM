@@ -35,9 +35,12 @@ public class ChargementAnciennePartieView {
             dossier.mkdirs();
             return;
         }
-        System.out.println("Initialisation ChargementAnciennePartieView");
-        System.out.println("Contenu du dossier saves :");
-        File[] fichiers = dossier.listFiles((dir, name) -> name.endsWith(".json"));
+
+        File[] fichiers = dossier.listFiles();
+        if (fichiers == null) {
+            System.out.println("ERREUR : listFiles() a retourné null !");
+            return;
+        }
         if (fichiers == null) return;
 
         for (File fichier : fichiers) {
@@ -45,8 +48,9 @@ public class ChargementAnciennePartieView {
             bouton.setStyle("-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 10;");
             bouton.setPrefWidth(400);
             bouton.setPrefHeight(50);
-
+            System.out.println("vboxSauvegardes == null ? " + (vboxSauvegardes == null));
             bouton.setOnAction(e -> {
+                System.out.println("Clic sur : " + fichier.getName());
                 try {
                     chargerPartie(fichier, e);
                 } catch (IOException ex) {
@@ -60,38 +64,30 @@ public class ChargementAnciennePartieView {
 
 
     private void chargerPartie(File fichier, ActionEvent actionEvent) throws IOException {
+        // Charger la partie sauvegardée depuis le fichier JSON
         Partie partie = SauvegardeManager.charger(fichier.getPath());
 
+        // Charger la vue FXML du jeu
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
         Parent root = loader.load();
 
-        GameController controller = loader.getController();
+        // Récupérer le contrôleur GameView (lié à Game.fxml)
+        GameView gameView = loader.getController();
 
-        // Génération de la grille
-        GridPane grille = new GridPane();
-        for (int row = 0; row < NB_LIGNES; row++) {
-            for (int col = 0; col < NB_COLONNES; col++) {
-                StackPane cellule = new StackPane();
-                cellule.setPrefSize(TAILLE_CASE, TAILLE_CASE);
-                cellule.setStyle("-fx-border-color: black; -fx-background-color: transparent;");
-                grille.add(cellule, col, row);
-            }
-        }
+        // Passer la partie chargée au contrôleur
+        gameView.setPartie(partie);
+        partie.demarrerPartie(); // Redémarre le timer de la partie
 
-        controller.setGrille(grille);
-        controller.setPartie(partie);
-        controller.initialiserGrille();
-        controller.actualiserPlateau();
-        controller.start();
-
+        // Créer et afficher la scène du jeu
         Scene scene = new Scene(root);
-        controller.initialiserClavier(scene);
+        gameView.initialiserClavier(scene);
 
         Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
         stage.setScene(scene);
+        scene.getRoot().requestFocus();
         stage.show();
-        root.requestFocus();
     }
+
 
 
     public void handleRetour(ActionEvent actionEvent) throws IOException {
