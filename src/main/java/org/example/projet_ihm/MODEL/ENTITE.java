@@ -23,4 +23,8 @@ public abstract class ENTITE {
         this.x = x;
         this.y = y;
     }
+
+    public boolean getMort(){
+        return mort;
+    }
 }

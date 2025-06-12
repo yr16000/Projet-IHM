@@ -7,7 +7,10 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.example.projet_ihm.CONTROLLER.GameController;
 import org.example.projet_ihm.CONTROLLER.MenuController;
+import org.example.projet_ihm.MODEL.Gorille;
+import org.example.projet_ihm.MODEL.Humain;
 import org.example.projet_ihm.MODEL.Partie;
+import org.example.projet_ihm.MODEL.Plateau;
 
 import java.io.IOException;
 
@@ -34,6 +37,13 @@ public class SelectionSkinView {
 
     public void handleCommencerPartie(ActionEvent actionEvent) throws IOException{
         Partie partie=new Partie();
+        Plateau plateau=new Plateau();
+        Gorille gorille=new Gorille(3,3);
+        Humain humain=new Humain(0,0);
+        plateau.ajouterEntite(gorille);
+        plateau.ajouterEntite(humain);
+        partie.setGorille(gorille);
+        partie.setPlateau(plateau);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/projet_ihm/Game.fxml"));
         Parent root = loader.load();
 
@@ -46,6 +56,7 @@ public class SelectionSkinView {
 
         Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
         stage.setScene(scene);
+        scene.getRoot().requestFocus();
         stage.show();
     }
 }

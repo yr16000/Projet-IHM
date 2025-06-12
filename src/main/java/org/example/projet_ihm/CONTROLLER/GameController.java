@@ -1,16 +1,65 @@
 package org.example.projet_ihm.CONTROLLER;
 
-import org.example.projet_ihm.MODEL.Humain;
-import org.example.projet_ihm.MODEL.Partie;
+import javafx.fxml.FXML;
+import javafx.scene.layout.GridPane;
+import org.example.projet_ihm.MODEL.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.Scene;
 import javafx.util.Duration;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 import static org.example.projet_ihm.MODEL.Humain.attaqueHumains;
 
 public class GameController extends SuperController {
     private Timeline boucleJeu;
+    private Runnable callbackMaj;
+    @FXML
+    private GridPane gridPlateau;
+    @FXML private ImageView imageHumain;
+    @FXML private ImageView imageBanane;
+    @FXML private ImageView imagePiege;
+
+    public void setCallbackMaj(Runnable callbackMaj) {
+        this.callbackMaj = callbackMaj;
+    }
+    public void setGridPlateau(GridPane gridPlateau) {
+        this.gridPlateau = gridPlateau;
+    }
+
+    public void actualiserPlateau() {
+        if (gridPlateau == null || partie == null){
+            System.out.println("🔁 Plateau pas affiché");
+            return;
+        }
+
+        gridPlateau.getChildren().clear();
+
+        for (ENTITE e : partie.getPlateau().getContenu()) {
+
+            ImageView imageView = new ImageView();
+            imageView.setFitWidth(60);
+            imageView.setFitHeight(60);
+            String imagePath = "/images/";
+            if (e instanceof Gorille) imagePath += "";
+            else if (e instanceof Humain) imagePath += "1humain.png";
+            else if (e instanceof Banane) imagePath += "banane.png";
+            else if (e instanceof Piege) imagePath += "piege.png";
+
+            try {
+                Image image = new Image(getClass().getResourceAsStream(imagePath));
+                imageView.setImage(image);
+            } catch (Exception ex) {
+                System.out.println("Image non trouvée : " + imagePath);
+            }
+
+            gridPlateau.add(imageView, e.getPosx(), e.getPosy());
+        }
+        System.out.println("🔁 Plateau affiché");
+    }
+
     public void initialiserClavier(Scene scene) {
         scene.setOnKeyPressed(event -> {
             switch (event.getCode()) {
@@ -20,6 +69,7 @@ public class GameController extends SuperController {
                 case RIGHT -> partie.getGorille().deplacer(partie.getGorille().getPosx() + 1, partie.getGorille().getPosy(), partie.getPlateau());
                 case SPACE -> partie.getGorille().attaque(partie.getPlateau());
             }
+            if (callbackMaj != null) callbackMaj.run();
         });
     }
 
