@@ -34,6 +34,7 @@ public class SelectionSkinView {
 
     public void setPartie(Partie partie) {
         controller.setPartie(partie);
+        controller.setPlateau(partie.getPlateau());
     }
 
     public void handleRetour(ActionEvent actionEvent) throws IOException {

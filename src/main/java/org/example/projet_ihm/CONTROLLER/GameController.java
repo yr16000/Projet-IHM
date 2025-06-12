@@ -73,7 +73,9 @@ public class GameController extends SuperController {
                 case DOWN -> partie.getGorille().deplacer(partie.getGorille().getPosx(), partie.getGorille().getPosy() + 1, partie.getPlateau());
                 case LEFT -> partie.getGorille().deplacer(partie.getGorille().getPosx() - 1, partie.getGorille().getPosy(), partie.getPlateau());
                 case RIGHT -> partie.getGorille().deplacer(partie.getGorille().getPosx() + 1, partie.getGorille().getPosy(), partie.getPlateau());
-                case SPACE -> partie.getGorille().attaque(partie.getPlateau());
+                case SPACE -> {
+                    partie.getGorille().attaque(partie.getPlateau());if (callbackMaj != null) callbackMaj.run();
+                }
             }
             if (callbackMaj != null) callbackMaj.run();
         });

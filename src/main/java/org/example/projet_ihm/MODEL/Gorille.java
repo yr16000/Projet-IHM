@@ -1,6 +1,7 @@
 package org.example.projet_ihm.MODEL;
 
 import javax.swing.text.html.ImageView;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Gorille extends ENTITE{
@@ -55,16 +56,20 @@ public class Gorille extends ENTITE{
     }
 
     public void attaque(Plateau plateau){
-        List<ENTITE> e=plateau.getContenu();
-        Humain entite = null;
-        for(ENTITE i:e){
-            if(i.getClass()== Humain.class){
-                entite=((Humain)i);
-                this.attaqueSimple(entite);
-                break;
+        List<ENTITE> e = new ArrayList<>(plateau.getContenu());  // pour éviter ConcurrentModificationException
+        for (ENTITE i : e){
+            if(i instanceof Humain humain){
+                int dx = Math.abs(humain.getPosx() - this.x);
+                int dy = Math.abs(humain.getPosy() - this.y);
+                if ((dx == 1 && dy == 0) || (dx == 0 && dy == 1)) {
+                    this.attaqueSimple(humain);
+                    if (humain.mort) {
+                        plateau.getContenu().remove(humain);
+                    }
+                    return; // attaque un seul humain
+                }
             }
         }
-        plateau.retirerEntite(entite);
     }
 
     public void deplacer(int x,int y,Plateau plateau){
