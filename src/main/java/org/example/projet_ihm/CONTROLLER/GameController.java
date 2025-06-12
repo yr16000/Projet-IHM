@@ -2,14 +2,14 @@ package org.example.projet_ihm.CONTROLLER;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import org.example.projet_ihm.MODEL.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.Scene;
 import javafx.util.Duration;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import javafx.scene.image.*;
 
 import static org.example.projet_ihm.MODEL.Humain.attaqueHumains;
 
@@ -30,41 +30,97 @@ public class GameController extends SuperController {
     }
 
     public void actualiserPlateau() {
-        if (gridPlateau == null || partie == null){
+        if (gridPlateau == null || partie == null) {
             System.out.println("Plateau pas affiché");
             return;
         }
 
-        gridPlateau.getChildren().removeIf(node -> node instanceof ImageView);
+        // Nettoyer la grille
+        gridPlateau.getChildren();
+
+        // Créer une grille de StackPane
+        for (int y = 0; y < 8; y++) {
+            for (int x = 0; x < 12; x++) {
+                StackPane cellule = new StackPane();
+                cellule.setPrefSize(70, 70); // taille identique à celle de création
+                gridPlateau.add(cellule, x, y);
+            }
+        }
 
         for (ENTITE e : partie.getPlateau().getContenu()) {
+            StackPane cellule = getCellule(e.getPosx(), e.getPosy());
+            if (cellule == null) continue;
 
-            ImageView imageView = new ImageView();
-            imageView.setFitWidth(60);
-            imageView.setFitHeight(60);
+            if (e instanceof Humain) {
+                long nbHumains = cellule.getChildren().stream()
+                        .filter(n -> "humain".equals(n.getUserData()))
+                        .count();
+                if (nbHumains >= 10) continue;
 
-            String imagePath = null;
+                ImageView img = new ImageView(new Image(getClass().getResourceAsStream("/images/1humain.png")));
+                img.setUserData("humain");
+                img.setFitWidth(30);
+                img.setFitHeight(30);
 
-            if (e instanceof Gorille g) {
-                imagePath = g.getSkin();
-            } else if (e instanceof Humain) {
-                imagePath = "/images/1humain.png";
-            } else if (e instanceof Banane) {
-                imagePath = "/images/banane.png";
-            } else if (e instanceof Piege) {
-                imagePath = "/images/piege.png";
+                double spacing = 18;
+                double offsetX = -1.5 * spacing;
+                double offsetY = -spacing + 5;
+
+                int i = (int) nbHumains;
+                int col = (i < 2) ? 1 + i : (i - 2) % 4;
+                int row = (i < 2) ? 0 : 1 + (i - 2) / 4;
+
+                img.setTranslateX(offsetX + col * spacing);
+                img.setTranslateY(offsetY + row * spacing);
+                cellule.getChildren().add(img);
+
+                cellule.getChildren().removeIf(n -> n instanceof Label);
+                if (i + 1 > 1) {
+                    Label label = new Label("x" + (i + 1));
+                    label.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: black; -fx-background-radius: 5px; -fx-padding: 2px 4px;");
+                    label.setTranslateX(25);
+                    label.setTranslateY(-25);
+                    cellule.getChildren().add(label);
+                }
+
+            } else {
+                String imagePath = null;
+                if (e instanceof Gorille g) {
+                    imagePath = g.getSkin();
+                } else if (e instanceof Banane) {
+                    imagePath = "/images/banane.png";
+                } else if (e instanceof Piege) {
+                    imagePath = "/images/piege.png";
+                }
+
+                if (imagePath != null) {
+                    try {
+                        ImageView img = new ImageView(new Image(getClass().getResourceAsStream(imagePath)));
+                        img.setFitWidth(60);
+                        img.setFitHeight(60);
+                        cellule.getChildren().add(img);
+                    } catch (Exception ex) {
+                        System.out.println("Image non trouvée : " + imagePath);
+                    }
+                }
             }
-
-            try {
-                Image image = new Image(getClass().getResourceAsStream(imagePath));
-                imageView.setImage(image);
-            } catch (Exception ex) {
-                System.out.println("Image non trouvée : " + imagePath);
-            }
-
-            gridPlateau.add(imageView, e.getPosx(), e.getPosy());
         }
     }
+
+    private StackPane getCellule(int x, int y) {
+        for (javafx.scene.Node node : gridPlateau.getChildren()) {
+            Integer colIndex = GridPane.getColumnIndex(node);
+            Integer rowIndex = GridPane.getRowIndex(node);
+            if (colIndex != null && rowIndex != null && colIndex == x && rowIndex == y) {
+                if (node instanceof StackPane sp) {
+                    return sp;
+                }
+            }
+        }
+        return null;
+    }
+
+
 
     public void initialiserClavier(Scene scene) {
         scene.setOnKeyPressed(event -> {
