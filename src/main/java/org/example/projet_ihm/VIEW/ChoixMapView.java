@@ -40,8 +40,12 @@ public class ChoixMapView {
     }
 
     public void handleCreerMap(ActionEvent actionEvent) throws IOException{
-        Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/CreationMap.fxml"));
-        ManagerView.changerScene(actionEvent,root);
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/org/example/projet_ihm/CreationMap.fxml"));
+            ManagerView.changerScene(actionEvent, root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void handleFlecheGauche(ActionEvent actionEvent) {
