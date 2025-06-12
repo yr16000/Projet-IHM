@@ -56,7 +56,7 @@
             </GridPane>
         </HBox>
 
-        <Button fx:id="boutonSauvegarder" layoutX="930.0" layoutY="700.0" onAction="#handleSauvegarder" prefHeight="53.0" prefWidth="218.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 18px;" text="Sauvegarder">
+        <Button fx:id="boutonSauvegarder" layoutX="930.0" layoutY="700.0" onAction="#handleSauvegarder" prefHeight="53.0" prefWidth="218.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 20px;" text="Sauvegarder">
          <font>
             <Font size="28.0" />
          </font></Button>
