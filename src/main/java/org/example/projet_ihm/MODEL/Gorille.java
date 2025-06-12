@@ -21,6 +21,10 @@ public class Gorille extends ENTITE{
         this.pv = pv;
     }
 
+    public String getSkin() {
+        return skin;
+    }
+
     public void setSkin(String skin) {
         this.skin = skin;
     }

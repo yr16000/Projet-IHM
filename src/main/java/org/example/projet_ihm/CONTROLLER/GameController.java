@@ -42,11 +42,18 @@ public class GameController extends SuperController {
             ImageView imageView = new ImageView();
             imageView.setFitWidth(60);
             imageView.setFitHeight(60);
-            String imagePath = "/images/";
-            if (e instanceof Gorille) imagePath += "gorille1.png";
-            else if (e instanceof Humain) imagePath += "1humain.png";
-            else if (e instanceof Banane) imagePath += "banane.png";
-            else if (e instanceof Piege) imagePath += "piege.png";
+
+            String imagePath = null;
+
+            if (e instanceof Gorille g) {
+                imagePath = g.getSkin();
+            } else if (e instanceof Humain) {
+                imagePath = "/images/1humain.png";
+            } else if (e instanceof Banane) {
+                imagePath = "/images/banane.png";
+            } else if (e instanceof Piege) {
+                imagePath = "/images/piege.png";
+            }
 
             try {
                 Image image = new Image(getClass().getResourceAsStream(imagePath));
