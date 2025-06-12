@@ -56,8 +56,7 @@ public class GameController extends SuperController {
             System.out.println("Plateau pas affiché");
             return;
         }
-        System.out.println("Actualisation plateau - Gorille position: "
-                + partie.getGorille().getPosx() + ", " + partie.getGorille().getPosy());
+
         for (javafx.scene.Node node : gridPlateau.getChildren()) {
             if (node instanceof StackPane cellule) {
                 cellule.getChildren().removeIf(n -> n instanceof ImageView || n instanceof Label);
