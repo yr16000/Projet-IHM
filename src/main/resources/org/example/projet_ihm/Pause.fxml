@@ -13,7 +13,7 @@
    <children>
       <ImageView fitHeight="1092.0" fitWidth="1643.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="-2.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="-11.0" AnchorPane.topAnchor="0.0">
          <image>
-            <Image url="@../../../Images/image_pause.jpg" />
+            <Image url="@../../../images/image_pause.jpg" />
          </image>
       </ImageView>
       <VBox alignment="CENTER" prefHeight="1099.0" prefWidth="1639.0" spacing="20.0" AnchorPane.bottomAnchor="-9.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="-7.0" AnchorPane.topAnchor="0.0">

@@ -58,7 +58,7 @@
                         <!-- Usage: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>application/application.Main</mainClass>
+                            <mainClass>org.example.projet_ihm/org.example.projet_ihm.Main</mainClass>
                         </configuration>
                     </execution>
                 </executions>

@@ -31,8 +31,14 @@ when every human is gone and lose when the gorilla dies.
 
 ## Run
 
-Requires Java 21. Open the project in IntelliJ IDEA (or any IDE with Maven
-support) and run `org.example.projet_ihm.Main`.
+Requires Java 21 and Maven:
+
+```
+mvn javafx:run
+```
+
+Or open the project in IntelliJ IDEA (or any IDE with Maven support) and run
+`org.example.projet_ihm.Main`.
 
 ## Structure
 

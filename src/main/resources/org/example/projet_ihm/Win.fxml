@@ -15,7 +15,7 @@
 
                           <ImageView fitHeight="862.0" fitWidth="1448.0" layoutX="-7.0">
             <image>
-                <Image url="@../../../Images/image_victoire.jpeg" />
+                <Image url="@../../../images/image_victoire.jpeg" />
             </image>
         </ImageView>
 
